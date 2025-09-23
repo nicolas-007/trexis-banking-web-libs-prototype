@@ -1,0 +1,14 @@
+{
+  "name": "@trexis/ui-sdk",
+  "version": "0.0.1",
+  "scripts": {
+    "build:css": "tailwindcss -c tailwind.config.ts -i ./src/styles.css -o ./src/styles.generated.css --minify",
+    "tw:build": "tailwindcss -c tailwind.config.ts -i ./src/styles.css -o ./src/styles.generated.css --minify",
+    "tw:watch": "tailwindcss -c tailwind.config.ts -i ./src/styles.css -o ./src/styles.generated.css --watch --verbose"
+  },
+  "peerDependencies": {
+    "@angular/common": "^19.2.0",
+    "@angular/core": "^19.2.0"
+  },
+  "sideEffects": false
+}

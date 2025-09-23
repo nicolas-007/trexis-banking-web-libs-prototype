@@ -1,0 +1,12 @@
+{
+  "name": "@trexis/platform-identity-shared-sdk",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/common": "^19.2.0",
+    "@angular/core": "^19.2.0",
+    "@angular/router": "^19.2.0",
+    "angular-auth-oidc-client": "^19.0.0",
+    "rxjs": "^7.8.0"
+  },
+  "sideEffects": false
+}

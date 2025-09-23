@@ -1,0 +1,1 @@
+export * from './txb-card-list.component';

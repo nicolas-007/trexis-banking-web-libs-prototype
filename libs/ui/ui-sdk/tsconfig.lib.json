@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    // 🚫 IMPORTANT: remove workspace alias *inside this lib build*
+    "paths": {},
+    "outDir": "../../dist/out-tsc/libs/ui-sdk",
+    "declaration": true,
+    "declarationMap": true,
+    "inlineSources": true
+  },
+  "exclude": ["**/*.spec.ts", "**/*.test.ts", "**/*.story.ts"]
+}

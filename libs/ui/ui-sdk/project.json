@@ -1,0 +1,36 @@
+{
+  "name": "ui-sdk",
+  "sourceRoot": "libs/ui/ui-sdk/src",
+  "projectType": "library",
+  "targets": {
+    "build-css": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "cd libs/ui/ui-sdk && npm run build:css"
+      }
+    },
+    "dev-css": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "cd libs/ui/ui-sdk && npm run tw:watch"
+      }
+    },
+    "build": {
+      "executor": "@nx/angular:package",
+      "dependsOn": ["build-css"],
+      "options": {
+        "project": "libs/ui/ui-sdk/ng-package.json"
+      },
+      "outputs": ["{workspaceRoot}/dist/libs/ui/ui-sdk"]
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "options": { "jestConfig": "libs/ui/ui-sdk/jest.config.ts" },
+      "outputs": ["{workspaceRoot}/coverage/libs/ui/ui-sdk"]
+    }
+  },
+  "tags": []
+}
+
+
+
