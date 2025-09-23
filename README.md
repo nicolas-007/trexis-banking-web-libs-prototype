@@ -168,10 +168,10 @@ npx nx lint ui-sdk
 ### Storybook (Design System)
 
 ```bash
-# Start Storybook development server
+# Start Storybook development server (when available)
 npm run storybook
 
-# Build Storybook for deployment
+# Build Storybook for deployment (when available)
 npm run build-storybook
 ```
 
@@ -301,6 +301,54 @@ Update `.npmrc` to point to your production registry:
 @trexis:registry=https://registry.npmjs.org
 ```
 
+## 👨‍💻 Engineer Workflow (Cross-Repo Development)
+
+You have two solid choices for continuing development across repositories. You can keep both and use whichever is appropriate.
+
+### Option A — Local Registry (Verdaccio) for Team Development
+
+**In `trexis-banking-web-libs` repository:**
+
+```bash
+# Start a local npm registry
+npx verdaccio --listen 4873
+
+# Point only this repo at it
+echo "@trexis:registry=http://localhost:4873" > .npmrc
+
+# Build libs (watch optional)
+npm run build
+
+# Version and publish dev builds of changed packages
+npm run release:version
+npm run release:publish
+```
+
+**In `trexis-banking-web-apps` repository:**
+
+```bash
+# Point only this repo at the local registry
+echo "@trexis:registry=http://localhost:4873" > .npmrc
+
+# Install the @trexis/* packages (use dev tag if you publish with --tag dev)
+npm i @trexis/platform-identity-shared-sdk@dev \
+      @trexis/platform-data-model-shared-sdk@dev \
+      @trexis/platform-state-shared-sdk@dev \
+      @trexis/platform-api-client-graphql-shared-sdk@dev \
+      @trexis/business-accounts-transactions-sdk@dev \
+      @trexis/ui-sdk@dev
+
+# Run
+npm run start:all
+```
+
+**Update Loop:**
+
+1. Make a change in the libs repo
+2. Run `npm run build` (or `build:watch`)
+3. Then `npm run release:version && npm run release:publish`
+4. In the apps repo, update to the new version(s) with `npm i @trexis/...@dev` if needed, or keep a relaxed semver range that picks up dev tags
+
 ## 🏗️ Architecture
 
 ### Library Structure
@@ -364,8 +412,8 @@ npm test
 | `npm run build:watch` | Build all libraries in watch mode |
 | `npm test` | Run all tests |
 | `npm run lint` | Lint all libraries |
-| `npm run storybook` | Start Storybook dev server |
-| `npm run build-storybook` | Build Storybook |
+| `npm run storybook` | Start Storybook dev server (when available) |
+| `npm run build-storybook` | Build Storybook (when available) |
 | `npm run release:version` | Version libraries |
 | `npm run release:publish` | Publish libraries |
 | `npm run clean` | Clean workspace |
