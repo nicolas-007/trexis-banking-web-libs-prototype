@@ -58,6 +58,9 @@
       "@trexis/theme-system-config": [
         "libs/ui/theme-system-config/src/index.ts"
       ],
+      "@trexis/ui-features-accounts-transactions-ui": [
+        "libs/ui/features/accounts-transactions-ui/src/index.ts"
+      ],
       "@trexis/ui-features-workspaces-ui": [
         "libs/ui/features/workspaces-ui/src/index.ts"
       ],
@@ -67,10 +70,7 @@
       "@trexis/ui-sdk-molecules/*": ["libs/ui/ui-sdk/src/molecules/*"],
       "@trexis/ui-sdk-organisms/*": ["libs/ui/ui-sdk/src/organisms/*"],
       "@trexis/ui-theme-trexis": ["libs/ui-theme-trexis/src/index.ts"],
-      "@trexis/ui-theme-zifi": ["libs/ui-theme-zifi/src/index.ts"],
-      "@trexis/ui-features-accounts-transactions-ui": [
-        "libs/ui/features/accounts-transactions-ui/src/index.ts"
-      ]
+      "@trexis/ui-theme-zifi": ["libs/ui-theme-zifi/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "tmp"]

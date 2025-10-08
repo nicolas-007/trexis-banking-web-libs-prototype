@@ -6,8 +6,8 @@
     "build": "nx run-many -t build --all",
     "test": "nx run-many -t test --all",
     "lint": "nx run-many -t lint --all",
-    "release:version": "nx release version --projects=identity-shared-sdk,api-client-graphql-shared-sdk,state-shared-sdk,data-model-shared-sdk,foundation-sdk,domain-*,business-*,ui-sdk,theme-system-config,ui-theme-* --specifier=prerelease --preid=alpha",
-    "release:publish": "nx release publish --projects=identity-shared-sdk,api-client-graphql-shared-sdk,state-shared-sdk,data-model-shared-sdk,foundation-sdk,domain-*,business-*,ui-sdk,theme-system-config,ui-theme-* --tag=alpha",
+    "release:version": "nx release version --projects=identity-shared-sdk,api-client-graphql-shared-sdk,state-shared-sdk,data-model-shared-sdk,foundation-sdk,accounts-transactions-models,entitlements-contracts,workspace-models,accounts-transactions-sdk,notifications-sdk,workspace-sdk,ui-sdk,theme-system-config,ui-theme-trexis,ui-theme-zifi --specifier=prerelease --preid=alpha",
+    "release:publish": "nx release publish --projects=identity-shared-sdk,api-client-graphql-shared-sdk,state-shared-sdk,data-model-shared-sdk,foundation-sdk,accounts-transactions-models,entitlements-contracts,workspace-models,accounts-transactions-sdk,notifications-sdk,workspace-sdk,ui-sdk,theme-system-config,ui-theme-trexis,ui-theme-zifi --tag=alpha",
     "publish:local": "npm config set registry http://localhost:4873 && npm run release:version && npm run release:publish",
     "publish:npm": "npm config set registry https://registry.npmjs.org && npm run release:version && npm run release:publish"
   },

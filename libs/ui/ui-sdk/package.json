@@ -1,6 +1,6 @@
 {
   "name": "@trexis/ui-sdk",
-  "version": "0.0.1",
+  "version": "0.0.2-alpha.2",
   "scripts": {
     "build:css": "tailwindcss -c tailwind.config.ts -i ./src/styles.css -o ./src/styles.generated.css --minify",
     "tw:build": "tailwindcss -c tailwind.config.ts -i ./src/styles.css -o ./src/styles.generated.css --minify",
