@@ -1,0 +1,23 @@
+query listAccountTransactionsEmployee($accountId: ID!, $externalTenantId: String, $cursor: String) {
+  listAccountTransactionsEmployee(accountId: $accountId, externalTenantId: $externalTenantId, cursor: $cursor) {
+    totalItems
+    nextCursor
+    transactions {
+      id
+      accountId
+      status
+      description
+      executedAmount
+      runningBalance
+      executedCurrencyCode
+      direction
+      type
+      iconReference
+      createdDate
+      postedDate
+      executedDate
+      memo
+      mainCategory
+    }
+  }
+}

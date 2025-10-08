@@ -22,7 +22,7 @@ export type IdpConfig = {
   };
 };
 
-// 👇 Back-compat for files that import `IdpJson`
+// Back-compat for files that import `IdpJson`
 export type IdpJson = IdpConfig;
 
 export type TenantConfig = {

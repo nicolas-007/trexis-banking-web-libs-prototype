@@ -1,0 +1,3 @@
+mutation consentACHPersonalDisclosures ($externalAccountld: String!, $accountNumber: String!, $routingNumber: String!) {
+    consentACHPersonalDisclosures(externalAccountld: $externalAccountld, accountNumber: $accountNumber, routingNumber: $routingNumber)
+}

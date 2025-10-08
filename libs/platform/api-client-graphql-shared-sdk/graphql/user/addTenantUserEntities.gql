@@ -1,0 +1,10 @@
+mutation addTenantUserEntities ($tenantId: String, $workspaceID: ID!, $userId: String, $user: CreateEntityRequest) {
+  addTenantUserEntities(tenantId: $tenantId, workspaceID: $workspaceID, userId: $userId, user: $user) {
+    username
+    externalId
+    firstName
+    lastName
+    idpStatus
+    userType
+  }
+}

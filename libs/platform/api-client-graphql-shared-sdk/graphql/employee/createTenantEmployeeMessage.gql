@@ -1,0 +1,3 @@
+mutation createTenantEmployeeMessage($message: MessageInput!) {
+  createTenantEmployeeMessage(message: $message)
+}

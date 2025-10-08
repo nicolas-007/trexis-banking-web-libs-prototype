@@ -2,7 +2,7 @@
 
 ## 🏗️ System Overview
 
-The **Trexis UI SDK** is the **TXB Design System** - a comprehensive component library built on **Atomic Design** principles with theme-driven styling and microfrontend support.
+The **treXis UI SDK** is the **TXB Design System** - a comprehensive component library built on **Atomic Design** principles with theme-driven styling and microfrontend support.
 
 ### What is TXB Design System?
 
@@ -41,7 +41,7 @@ libs/ui/ui-sdk/src/
 │   └── icons.css            # Icon utilities
 ├── tailwind/                # Tailwind configuration
 │   ├── plugins/             # Custom Tailwind plugins
-│   └── trexis-plugins.ts    # Plugin aggregator
+│   └── treXis-plugins.ts    # Plugin aggregator
 └── index.ts                 # Main entry point
 ```
 
@@ -49,7 +49,7 @@ libs/ui/ui-sdk/src/
 
 ### 1. TXB Namespace System
 
-All Trexis Design System components and styles use the **`txb-`** prefix for namespace isolation:
+All treXis Design System components and styles use the **`txb-`** prefix for namespace isolation:
 
 #### **Component Naming**
 ```typescript
@@ -70,9 +70,9 @@ TxbAppShellComponent  → <txb-app-shell>
 
 #### **Benefits**
 - **🛡️ Design System Isolation**: No CSS collisions with other design systems
-- **🎯 Clear Ownership**: Instantly recognizable Trexis Design System styles
+- **🎯 Clear Ownership**: Instantly recognizable treXis Design System styles
 - **📦 Microfrontend Safety**: Isolated design system styles across different MFEs
-- **🔍 Easy Debugging**: Quickly identify Trexis Design System vs application styles
+- **🔍 Easy Debugging**: Quickly identify treXis Design System vs application styles
 
 ### 2. CSS Variable Foundation
 
@@ -112,7 +112,7 @@ The UI SDK wraps PrimeNG components with `txb-` conventions:
 ```typescript
 // Component wrapping pattern (NO styles in component)
 @Component({
-  selector: 'txb-component',           // Trexis Design System selector
+  selector: 'txb-component',           // treXis Design System selector
   template: `<p-component [class]="'txb-component ' + variant">` // PrimeNG + txb class
   // NO styles - handled by PrimeNG preset in theme package
 })
@@ -137,7 +137,7 @@ export const tenantPreset = definePreset({ preset: 'lara' }, {
 ```
 
 **Benefits:**
-- **Consistent naming**: All use `txb-*` selectors (Trexis Design System)
+- **Consistent naming**: All use `txb-*` selectors (treXis Design System)
 - **Theme integration**: PrimeNG inherits design tokens via preset
 - **Clean separation**: Components handle logic, presets handle styling
 - **API control**: Expose only needed properties
@@ -172,7 +172,7 @@ Build & Test ◄── Add to Main Index ◄── Export from Public API
 ### 2. Usage Flow
 
 ```
-Host App ──► Import from @trexis/ui-sdk ──► Use Component in Template
+Host App ──► Import from @treXis/ui-sdk ──► Use Component in Template
                                            │
                                            ▼
 Rendered Component ◄── Theme Variables Applied ◄── Styles Auto-Applied
@@ -253,10 +253,10 @@ Components work seamlessly in microfrontend architectures:
 
 ```typescript
 // Host application
-import { TxbAppShellComponent } from '@trexis/ui-sdk';
+import { TxbAppShellComponent } from '@treXis/ui-sdk';
 
 // Remote microfrontend
-import { TxbCardComponent } from '@trexis/ui-sdk';
+import { TxbCardComponent } from '@treXis/ui-sdk';
 ```
 
 ### 3. Tree Shaking
@@ -265,9 +265,9 @@ Secondary entry points enable optimal bundle sizes:
 
 ```typescript
 // Import only what you need
-import { TxbPillComponent } from '@trexis/ui-sdk/atoms/pill';
+import { TxbPillComponent } from '@trexis/ui-sdk-atoms/pill';
 // vs importing everything
-import { TxbPillComponent } from '@trexis/ui-sdk';
+import { TxbPillComponent } from '@treXis/ui-sdk';
 ```
 
 ## 🚀 Performance Considerations

@@ -1,0 +1,3 @@
+query viewAccountStatementItem ($statementId: String, $itemId: String) {
+  viewAccountStatementItem(statementId: $statementId, itemId: $itemId) 
+}

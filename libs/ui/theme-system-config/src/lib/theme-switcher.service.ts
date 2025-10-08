@@ -93,7 +93,7 @@ export class ThemeSwitcherService {
     root.classList.add('txb-theme-transition');
     window.setTimeout(() => root.classList.remove('txb-theme-transition'), 150);
 
-    console.log(`🎨 Theme switched to: ${key}`);
+    console.log(`Theme switched to: ${key}`);
   }
 
   /** Call once on app start (or header init) */

@@ -1,0 +1,13 @@
+query getTenantUserProfileEmployeeMasked($masked:Boolean){
+    getTenantUserProfileEmployee(masked: $masked) {
+      username
+      externalId
+      status
+      name
+      firstName
+      lastName
+      email
+      userType
+      segments
+  }
+}

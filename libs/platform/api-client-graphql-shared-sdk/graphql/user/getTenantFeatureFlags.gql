@@ -1,0 +1,9 @@
+query getTenantFeatureFlags {
+  getTenantFeatureFlags{
+    featureFlags {
+        externalId
+        featureFlagName
+        enabled
+    }
+  }
+}

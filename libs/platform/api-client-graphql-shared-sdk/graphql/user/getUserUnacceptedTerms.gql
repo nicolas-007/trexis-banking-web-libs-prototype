@@ -1,0 +1,15 @@
+query getUserUnacceptedTerms {
+  getMyUnacceptedTerms {
+        userTerms {
+            term {
+                id
+                externalId
+                version
+                title
+                body
+                createdDate
+                updatedAt
+            }
+        }
+  }
+}

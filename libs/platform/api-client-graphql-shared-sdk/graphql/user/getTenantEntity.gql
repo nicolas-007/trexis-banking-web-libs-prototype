@@ -1,0 +1,17 @@
+query getTenantEntity($externalTenantId: String!, $externalEntityId: String!) {
+    getTenantEntity(externalTenantId: $externalTenantId, externalEntityId: $externalEntityId) {
+        type
+        subtype
+        externalId
+        externalTenantId
+        accounts {
+            id
+        }
+        users {
+            externalId
+            externalTenantId
+            externalIDPReference
+            userRole
+        }
+    }
+}

@@ -1,0 +1,17 @@
+query getTenantSegments($externalTenantId: String, $limit: Int, $cursor: String){
+  getTenantSegments(externalTenantId: $externalTenantId, limit: $limit, cursor: $cursor) {
+    status
+    totalItems
+    nextCursor
+    segments {
+        externalId
+        name
+        tier
+        type
+        conditions{
+            key
+            value
+        }
+    }
+  }
+}

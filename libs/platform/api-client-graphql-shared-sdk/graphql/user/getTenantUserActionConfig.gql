@@ -1,0 +1,21 @@
+query getTenantUserActionConfiguration {
+  getTenantUserActionConfiguration {
+    actionConfiguration {
+        id
+        actionTypeId
+        target
+        input
+        notifications
+        status
+    }
+  },
+  getTenantActionTypeConfiguration {
+    actionTypes {
+        id
+        name
+        actionType
+        actionCategory
+        supportedNotifications
+    }
+  }
+}

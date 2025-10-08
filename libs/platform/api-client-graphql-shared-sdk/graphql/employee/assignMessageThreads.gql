@@ -1,0 +1,3 @@
+mutation assignMessageThreads ($threadIds: [String]!, $assignee: String!){
+  assignMessageThreads (threadIds: $threadIds, assignee: $assignee)
+}

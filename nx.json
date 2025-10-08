@@ -53,6 +53,11 @@
     "@nx/angular:ng-packagr-lite": {
       "cache": true,
       "inputs": ["production", "^production"]
+    },
+    "@nx/js:tsc": {
+      "cache": true,
+      "dependsOn": ["^build"],
+      "inputs": ["production", "^production"]
     }
   },
   "plugins": [

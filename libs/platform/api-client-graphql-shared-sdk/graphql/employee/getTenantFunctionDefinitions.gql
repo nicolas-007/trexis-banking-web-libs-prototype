@@ -1,0 +1,17 @@
+query getTenantFunctionDefinitions($externalTenantId: String!, $limit: Int, $cursor: String){
+    getTenantFunctionDefinitions(externalTenantId: $externalTenantId, limit: $limit, cursor: $cursor) {
+        status
+        totalItems
+        nextCursor
+        allPermissions
+        functionDefinitions {
+            externalId
+            externalTenantId
+            group
+            value
+            featureFlagName
+            enabled
+            allowedPermissions
+        }
+    }
+}

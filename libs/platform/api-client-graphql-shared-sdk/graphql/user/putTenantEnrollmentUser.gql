@@ -1,0 +1,19 @@
+mutation putTenantEnrollmentUser($workspaceId: ID!, $userId: String!, $permissionProfileDetails: UpdatePermissionProfileDetails) {
+  putTenantEnrollmentUser(workspaceID: $workspaceId, userId: $userId, permissionProfileDetails: $permissionProfileDetails) {
+    id
+    externalId
+    externalTenantId
+    externalUserId
+    defaultWorkspaceExternalId
+    type
+    isMaster
+    entitledEntities {
+            id
+            externalId
+            externalTenantId
+            type
+            externalPermissionProfileId
+            isPrimary             
+    }
+  }
+}

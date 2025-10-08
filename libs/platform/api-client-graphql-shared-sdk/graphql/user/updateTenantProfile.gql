@@ -1,0 +1,24 @@
+mutation updateTenantUserProfile($profile: UpdateTenantUserProfileRequest) {
+  updateTenantUserProfile(profile: $profile) {
+    externalId
+    username
+    firstName
+    lastName
+    email
+    addresses {
+        type
+        line1
+        line2
+        city
+        state
+        postalCode
+        country
+    }
+    contactPoints {
+        type
+        name
+        value
+        
+    }
+  }
+}

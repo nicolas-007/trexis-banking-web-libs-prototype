@@ -1,0 +1,15 @@
+query viewBanner($channel: Channel!) {
+  viewBanner(channel: $channel) {
+    id
+    name
+    title
+    channel
+    bodyText
+    ctaText
+    ctaUrl
+    startDateTime
+    endDateTime
+    insertedAt
+    updatedAt
+  }
+}

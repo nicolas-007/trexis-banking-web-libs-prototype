@@ -1,0 +1,68 @@
+query getTenantEntitySummaryDetails($externalTenantId: String!, $externalEntityProfileId: String!, $masked: Boolean) {
+    getTenantEntitySummaryDetails( externalTenantId: $externalTenantId,
+    externalEntityProfileId: $externalEntityProfileId, masked: $masked)
+     {
+        entity {
+            id
+            fullname
+            taxInformation {
+                type
+                taxId
+            }
+            preferences {
+                    name
+                    value
+                }
+            addresses {
+                            type 
+                            line1
+                            line2
+                            line3
+                            city
+                            state
+                            postalCode
+                            country
+                            primary
+                        }
+        }
+        entityProfiles {
+            status
+            totalItems
+            identities {
+                status
+                externalId
+                fullname
+                firstname
+                lastname
+                lastLogin
+                preferences {
+                    name
+                    value
+                }
+            }
+        }
+        accounts {
+            status
+            totalItems
+            accounts {
+                id
+                type
+                name
+                number
+                status
+                dateClosed
+                preferences {
+                    name
+                    value
+                }
+                balances {
+                            availableBalance
+                            currentBalance
+                        }
+            }
+        }    
+    }
+}
+
+
+

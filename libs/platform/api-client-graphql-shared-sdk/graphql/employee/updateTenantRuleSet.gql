@@ -1,0 +1,25 @@
+mutation updateTenantRuleSet($externalTenantId: String!, $internalRuleSetId: String!, $ruleSetRequest: RuleSetPutRequest!){
+  updateTenantRuleSet(externalTenantId: $externalTenantId, internalRuleSetId: $internalRuleSetId, ruleSetRequest: $ruleSetRequest) {
+        id
+        externalId
+        externalParentId
+        externalTenantId
+        name
+        inherited
+        localized
+        type
+        segment
+        functionDefinition {
+            externalId
+            group
+            value
+            category
+        }
+        limits{
+            frequency
+            debitAmount
+            creditAmount
+            count
+        }
+    }
+}

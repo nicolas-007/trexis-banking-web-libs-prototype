@@ -1,0 +1,19 @@
+query listAccountStatementsEmployee($accountId: ID!, $externalTenantId: String, $cursor: String, $startDate: String, $endDate: String) {
+    listAccountStatementsEmployee(accountId: $accountId, externalTenantId: $externalTenantId, cursor: $cursor, startDate: $startDate, endDate: $endDate) {
+      status
+      messages
+      totalItems
+      nextCursor
+      documents {
+        id
+        dateCreated
+        documentType
+        items {
+          binaries {
+              format
+              itemId
+          }
+        }
+      }
+  }
+}

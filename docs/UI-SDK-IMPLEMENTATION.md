@@ -2,7 +2,7 @@
 
 This guide provides complete implementation details for the **TXB Design System** (treXis UI SDK) with atomic design architecture, theme-driven styling, and **pure Tailwind CSS utilities**. 
 
-> **⚠️ Important**: This system no longer uses custom `.txb-*` utility classes. All styling is achieved through pure Tailwind utilities combined with theme-driven CSS variables.
+> **Note**: Prefer Tailwind utility classes with theme CSS variables. Minimal `txb-` helper classes may be used for structure and theming hooks.
 
 ## Complete Implementation Overview
 
@@ -17,7 +17,7 @@ This guide provides complete implementation details for the **TXB Design System*
 │  │ ├── PrimeNG Preset            # Component theming           │
 │  │ ├── Font Injection            # Self-hosted Montserrat      │
 │  │ └── Logo Variables            # Data-URI SVGs               │
-│  ├── <trexis-ui-sdk-styles />    # Global CSS injection        │
+│  ├── <treXis-ui-sdk-styles />    # Global CSS injection        │
 │  └─────────────────────────────────────────────────────────────┤
 │  │                    MFE Shell (TxbAppShell)                  │
 │  │  ┌─────────────────┐ ┌─────────────────┐ ┌─────────────────┐│
@@ -85,7 +85,7 @@ libs/ui/ui-sdk/
 │   │   │   ├── card.ts                    # Card components
 │   │   │   ├── pills.ts                   # Pill components
 │   │   │   └── topbar.ts                  # Topbar components
-│   │   └── trexis-plugins.ts              # Plugin aggregator
+│   │   └── treXis-plugins.ts              # Plugin aggregator
 │   └── directives/                        # Shared directives
 └── README.md                              # Component library docs
 ```
@@ -115,36 +115,18 @@ TxbAppShellComponent    // TypeScript class
 <txb-app-shell>         // HTML selector
 ```
 
-#### **CSS Classes (BEM)**
-```css
-/* Block */
-.txb-card { }
-.txb-pill { }
-.txb-shell { }
+#### Selectors
+```text
+Namespace: txb-
 
-/* Element */
-.txb-card__header { }
-.txb-card__body { }
-.txb-shell__main { }
-
-/* Modifier */
-.txb-card--hover { }
-.txb-pill--active { }
-.txb-shell--compact { }
+Angular selectors:
+- <txb-card>
+- <txb-pill>
+- <txb-app-shell>
 ```
 
-#### **Tailwind Utilities**
-```css
-/* Layout utilities */
-.txb-shell              /* App shell container */
-.txb-shell__header      /* Shell header */
-.txb-shell__sidebar     /* Shell sidebar */
-
-/* Component utilities */
-.txb-card-list          /* Card list layout */
-.txb-pill-group         /* Pill group layout */
-.txb-icon-btn           /* Icon button styling */
-```
+#### Tailwind Utilities
+Use standard Tailwind utilities and theme CSS variables. Avoid defining custom namespace classes.
 
 ## Theme Integration
 
@@ -518,53 +500,76 @@ export const extendedPreset = definePreset({ preset: 'lara' }, {
 
 #### **Variant System with Theming**
 
-**YES - Variants work perfectly with theming!**
+**Real Example: Account Card Component**
 
-```css
-/* Variants use CSS variables - fully theme-compatible */
+```html
+<!-- From: libs/ui/ui-sdk/src/molecules/account-card-full/txb-account-card-credit.component.ts -->
+<article class="flex w-full items-start" role="region">
+  <!-- Left brand rail -->
+  <div class="self-stretch w-1 bg-card-rail rounded-l"></div>
 
-/* Base component */
-.txb-card {
-  background: var(--ds-card-bg);        /* Tenant surface color */
-  border: 1px solid var(--ds-card-border); /* Tenant border color */
-  box-shadow: var(--ds-card-shadow);    /* Tenant shadow */
-}
+  <!-- Card body -->
+  <div class="flex flex-col items-end gap-2.5 px-3.5 py-2.5 flex-1 bg-surface-0 rounded-r shadow-sm">
+    <div class="flex flex-col items-end gap-1.5 w-full">
+      <!-- Header row -->
+      <header class="flex items-center justify-between w-full">
+        <div class="inline-flex items-center gap-1.5">
+          <img *ngIf="showSignal" class="w-[22px] h-[22px]" [src]="themeSignalIconUrl" />
+          <div class="flex items-center gap-1">
+            <h2 class="text-sm font-medium text-text-primary leading-5">
+              {{ cardName }} {{ subtitle }}
+            </h2>
+          </div>
+        </div>
 
-/* Variants extend base with CSS variables */
-.txb-card--hover:hover {
-  box-shadow: var(--ds-shadow-md);      /* Tenant enhanced shadow */
-  transform: translateY(-1px);
-}
+        <p-button
+          icon="pi pi-ellipsis-h"
+          [rounded]="true"
+          [text]="true"
+          styleClass="text-accent-500 hover:text-accent-600"
+          (onClick)="more.emit()"
+        />
+      </header>
 
-.txb-card--elevated {
-  box-shadow: var(--ds-shadow-lg);      /* Tenant large shadow */
-}
-
-.txb-pill--highlighted {
-  background: var(--ds-brand-50);       /* Tenant light brand */
-  border-color: var(--ds-brand-200);    /* Tenant brand border */
-  color: var(--ds-brand-700);           /* Tenant brand text */
-}
+      <!-- Balance display -->
+      <div class="flex items-end justify-between w-full">
+        <div class="inline-flex flex-col items-end gap-0.5">
+          <div class="text-lg font-medium text-text-primary">
+            {{ currentBalance }}
+          </div>
+          <div class="text-xs text-text-secondary leading-4">
+            {{ currentBalanceLabel }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
 ```
 
-**Multi-tenant results:**
+**Multi-tenant theming:**
 ```css
-/* Tenant A (Blue) */
+/* Tenant A (Trexis Blue) - from ui-theme-trexis */
 :root {
-  --ds-brand-50: #eff6ff;     /* Light blue background */
-  --ds-brand-200: #bfdbfe;    /* Blue border */
-  --ds-brand-700: #1d4ed8;    /* Dark blue text */
+  --ds-brand-500: #1a365d;
+  --ds-accent-500: #009FB7;    /* Teal accent */
+  --ds-surface-0: #FFFFFF;
+  --ds-text-primary: #0A2E3C;
+  --ds-card-rail-color: #009FB7;
 }
 
-/* Tenant B (Purple) */  
+/* Tenant B (ZiFi Purple) - from ui-theme-zifi */
 :root {
-  --ds-brand-50: #f3e8ff;     /* Light purple background */
-  --ds-brand-200: #c4b5fd;    /* Purple border */
-  --ds-brand-700: #6d28d9;    /* Dark purple text */
+  --ds-brand-500: #131335;
+  --ds-accent-500: #666799;    /* Purple accent */
+  --ds-surface-0: #FFFFFF;
+  --ds-text-primary: #131335;
+  --ds-card-rail-color: #666799;
 }
 
-/* Same variant classes, different tenant colors! */
-.txb-pill--highlighted /* Blue for Tenant A, Purple for Tenant B */
+/* Same HTML/Tailwind classes, different colors per tenant! */
+/* bg-card-rail → var(--ds-card-rail-color) → #009FB7 (Trexis) or #666799 (ZiFi) */
+/* text-text-primary → var(--ds-text-primary) → #0A2E3C (Trexis) or #131335 (ZiFi) */
 ```
 
 #### **PrimeNG + TXB Integration Overview**
@@ -580,18 +585,18 @@ export const extendedPreset = definePreset({ preset: 'lara' }, {
                   ┌─────────────────────┼─────────────────────┐
                   ▼                     ▼                     ▼
 ┌─────────────────────────────┐ ┌─────────────────────────────┐ ┌─────────────────┐
-│      PRIMENG PRESET         │ │     TAILWIND PLUGINS        │ │   TXB WRAPPING  │
+│      PRIMENG PRESET         │ │     TAILWIND CONFIG         │ │   COMPONENTS    │
 │                             │ │                             │ │                 │
-│ definePreset('lara', {      │ │ addComponents({             │ │ <p-button       │
-│   components: {             │ │   '.txb-pill': {            │ │   class="txb-   │
-│     button: {               │ │     background: 'var(--ds-  │ │   button">      │
-│       background:           │ │     accent-500)'            │ │                 │
-│       'var(--ds-brand-500)' │ │   }                         │ │ Maps PrimeNG    │
-│     }                       │ │ })                          │ │ to TXB classes  │
-│   }                         │ │                             │ │                 │
-│ })                          │ │ Generates TXB utilities     │ │                 │
+│ definePreset('lara', {      │ │ theme: {                    │ │ <p-button>      │
+│   components: {             │ │   extend: {                 │ │                 │
+│     button: {               │ │     colors: {               │ │ Styled via      │
+│       background:           │ │       'ds-brand-500':       │ │ PrimeNG preset  │
+│       'var(--ds-brand-500)' │ │       'var(--ds-brand-500)' │ │ & Tailwind      │
+│     }                       │ │     }                       │ │ utilities       │
+│   }                         │ │   }                         │ │                 │
+│ })                          │ │ }                           │ │                 │
 │                             │ │                             │ │                 │
-│ Sets PrimeNG CSS variables  │ │                             │ │                 │
+│ Sets PrimeNG CSS variables  │ │ Extends Tailwind theme      │ │                 │
 └─────────────────────────────┘ └─────────────────────────────┘ └─────────────────┘
                   │                     │                     │
                   └─────────────────────┼─────────────────────┘
@@ -599,13 +604,13 @@ export const extendedPreset = definePreset({ preset: 'lara' }, {
 ┌─────────────────────────────────────────────────────────────────────────────────┐
 │                        FINAL RENDERED COMPONENTS                               │
 │                                                                                 │
-│  PrimeNG Components              TXB Components                           │
-│  ├── <p-button> (Tenant brand)      ├── <txb-pill> (Tenant accent)             │
-│  ├── <p-card> (Design tokens)       ├── <txb-card> (Design tokens)             │
-│  ├── <p-input> (Lara default)       ├── <txb-shell> (Surface colors)           │
-│  └── <p-dialog> (Lara default)      └── <txb-topbar> (Brand colors)            │
+│  PrimeNG Components              Custom Components                           │
+│  ├── <p-button> (Tenant brand)      ├── <txb-pill> (Tailwind + CSS vars)       │
+│  ├── <p-card> (Design tokens)       ├── <txb-card> (Tailwind + CSS vars)       │
+│  ├── <p-input> (Lara default)       ├── <txb-app-shell> (Tailwind + CSS vars)  │
+│  └── <p-dialog> (Lara default)      └── <txb-topbar> (Tailwind + CSS vars)     │
 │                                                                                 │
-│  Both systems use the same --ds-* design tokens for consistent theming      │
+│  All use --ds-* CSS variables with Tailwind utilities for consistent theming│
 └─────────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -646,7 +651,7 @@ export const tenantTheme: BrandThemeConfig = {
 
 ```typescript
 // Host application
-import { provideBrandTheme } from '@trexis/theme-system-config';
+import { provideBrandTheme } from '@treXis/theme-system-config';
 import { tenantTheme } from '@company/ui-theme-tenant';
 
 export const appConfig = {
@@ -667,7 +672,7 @@ The UI SDK wraps PrimeNG components to provide consistent `txb-` naming and them
 ```typescript
 // 1. Wrap PrimeNG component with txb- selector
 // 2. Map design tokens to PrimeNG CSS variables
-// 3. Add custom txb- styling classes
+// 3. Prefer Tailwind utilities; optional txb- helper classes
 // 4. Expose simplified API
 
 @Component({
@@ -680,7 +685,6 @@ The UI SDK wraps PrimeNG components to provide consistent `txb-` naming and them
       [value]="value"
       [disabled]="disabled"
       [placeholder]="placeholder"
-      [class]="'txb-input ' + variant"
       (input)="valueChange.emit($event.target.value)">
   `
   // NO styles here - generated by Tailwind plugin
@@ -702,27 +706,13 @@ import plugin from 'tailwindcss/plugin';
 
 export default plugin(({ addComponents }) => {
   addComponents({
-    '.txb-input': {
+    ':root': {
       /* Map design tokens to PrimeNG variables */
       '--p-inputtext-background': 'var(--ds-surface-0)',
       '--p-inputtext-border-color': 'var(--ds-gray-300)',
       '--p-inputtext-color': 'var(--ds-text-primary)',
       '--p-inputtext-focus-border-color': 'var(--ds-brand-500)',
-      '--p-inputtext-focus-shadow': 'var(--ds-focus-ring-shadow)',
-      
-      /* Custom txb styling */
-      borderRadius: 'var(--ds-radius-lg)',
-      fontFamily: 'var(--ds-font-family)'
-    },
-    
-    '.txb-input--error': {
-      '--p-inputtext-border-color': 'var(--ds-error-600)',
-      '--p-inputtext-focus-border-color': 'var(--ds-error-600)'
-    },
-    
-    '.txb-input--success': {
-      '--p-inputtext-border-color': 'var(--ds-success-600)',
-      '--p-inputtext-focus-border-color': 'var(--ds-success-600)'
+      '--p-inputtext-focus-shadow': 'var(--ds-focus-ring-shadow)'
     }
   });
 });
@@ -749,7 +739,7 @@ export class TxbTopbarComponent {
 
 ```html
 <!-- txb-topbar.component.html -->
-<div class="txb-topbar txb-topbar--brand">
+<div class="txb-topbar txb-topbar-brand">
   <div class="flex items-center gap-4">
     <txb-brand-logo variant="header"></txb-brand-logo>
   </div>
@@ -778,18 +768,12 @@ export class TxbTopbarComponent {
   --ds-surface-0: #FFFFFF;
 }
 
-/* UI SDK maps design tokens to PrimeNG variables */
-.txb-button {
+/* PrimeNG preset maps design tokens to PrimeNG variables */
+:root {
   --p-button-primary-background: var(--ds-brand-500);
   --p-button-primary-hover-background: var(--ds-brand-600);
-}
-
-.txb-card {
   --p-card-background: var(--ds-surface-0);
   --p-card-border-color: var(--ds-gray-200);
-}
-
-.txb-badge {
   --p-badge-info-background: var(--ds-accent-500);
   --p-badge-info-color: var(--ds-text-inverse);
 }
@@ -808,13 +792,19 @@ export class TxbTopbarComponent {
   template: `
     <button 
       type="button"
-      class="txb-pill"
-      [class.txb-pill--active]="active"
+      class="appearance-none border rounded-full px-3 py-1 text-sm font-medium cursor-pointer transition-all duration-150"
+      [class.bg-surface-0]="!active"
+      [class.border-gray-400]="!active"
+      [class.text-text-primary]="!active"
+      [class.hover:bg-gray-50]="!active"
+      [class.hover:border-gray-300]="!active"
+      [class.bg-accent-50]="active"
+      [class.border-accent-500]="active"
+      [class.text-accent-600]="active"
       (click)="onToggle()">
       <ng-content></ng-content>
     </button>
   `
-  // NO styles - generated by Tailwind plugin
 })
 export class TxbPillComponent {
   @Input() active: boolean = false;
@@ -822,38 +812,11 @@ export class TxbPillComponent {
 }
 ```
 
-#### Corresponding Tailwind Plugin
-```typescript
-// tailwind/plugins/pills.ts
-import plugin from 'tailwindcss/plugin';
-
-export default plugin(({ addComponents }) => {
-  addComponents({
-    '.txb-pill': {
-      appearance: 'none',
-      background: 'var(--ds-surface-0)',
-      border: '1px solid var(--ds-gray-400)',
-      borderRadius: '999px',
-      padding: '0.25rem 0.75rem',
-      font: '500 14px/18px var(--ds-font-family)',
-      color: 'var(--ds-text-primary)',
-      cursor: 'pointer',
-      transition: 'all 0.15s ease'
-    },
-    
-    '.txb-pill--active': {
-      background: 'color-mix(in srgb, var(--ds-accent-500) 12%, white)',
-      borderColor: 'var(--ds-accent-500)',
-      color: 'var(--ds-accent-600)'
-    },
-    
-    '.txb-pill:hover:not(.txb-pill--active)': {
-      background: 'var(--ds-gray-50)',
-      borderColor: 'var(--ds-gray-300)'
-    }
-  });
-});
-```
+**Key Points:**
+- `bg-surface-0` maps to `var(--ds-surface-0)` via Tailwind config
+- `text-text-primary` maps to `var(--ds-text-primary)`
+- `border-gray-400` maps to `var(--ds-gray-400)`
+- All theme variables come from `ui-theme-trexis` or `ui-theme-zifi`
 
 ### Molecules (Small Combinations)
 
@@ -864,58 +827,41 @@ export default plugin(({ addComponents }) => {
   selector: 'txb-card',
   standalone: true,
   template: `
-    <div class="txb-card" [ngClass]="variant">
+    <div class="bg-surface-0 border border-gray-200 rounded-lg shadow-sm text-text-primary overflow-hidden"
+         [class.shadow-md]="elevated"
+         [class.hover:shadow-md]="hoverable"
+         [class.hover:-translate-y-px]="hoverable"
+         [class.transition-all]="hoverable"
+         [class.duration-150]="hoverable">
       <ng-content></ng-content>
     </div>
   `
-  // NO styles - generated by Tailwind plugin
 })
 export class TxbCardComponent {
-  @Input() variant: string = '';
+  @Input() elevated: boolean = false;
+  @Input() hoverable: boolean = false;
 }
 ```
 
-#### Corresponding Tailwind Plugin
-```typescript
-// tailwind/plugins/card.ts
-import plugin from 'tailwindcss/plugin';
+**Usage with Tailwind utilities:**
+```html
+<!-- Card with header, body, footer -->
+<txb-card>
+  <div class="p-4 pb-2 border-b border-gray-200">
+    Header content
+  </div>
+  <div class="p-4">
+    Body content
+  </div>
+  <div class="pt-2 px-4 pb-4 border-t border-gray-200">
+    Footer content
+  </div>
+</txb-card>
 
-export default plugin(({ addComponents }) => {
-  addComponents({
-    '.txb-card': {
-      background: 'var(--ds-card-bg)',
-      border: '1px solid var(--ds-card-border)',
-      borderRadius: 'var(--ds-radius-lg)',
-      boxShadow: 'var(--ds-card-shadow)',
-      color: 'var(--ds-text-primary)',
-      overflow: 'hidden'
-    },
-    
-    '.txb-card--hover:hover': {
-      boxShadow: 'var(--ds-shadow-md)',
-      transform: 'translateY(-1px)',
-      transition: 'all 0.15s ease'
-    },
-    
-    '.txb-card--elevated': {
-      boxShadow: 'var(--ds-shadow-lg)'
-    },
-    
-    '.txb-card__header': {
-      padding: '1rem 1rem 0.5rem',
-      borderBottom: '1px solid var(--ds-gray-200)'
-    },
-    
-    '.txb-card__body': {
-      padding: '1rem'
-    },
-    
-    '.txb-card__footer': {
-      padding: '0.5rem 1rem 1rem',
-      borderTop: '1px solid var(--ds-gray-200)'
-    }
-  });
-});
+<!-- Elevated card with hover -->
+<txb-card [elevated]="true" [hoverable]="true">
+  Content
+</txb-card>
 ```
 
 ### Organisms (Complex Compositions)
@@ -929,15 +875,15 @@ export default plugin(({ addComponents }) => {
   encapsulation: ViewEncapsulation.None,
   template: `
     <div class="txb-shell">
-      <header class="txb-shell__header">
+      <header class="txb-shell-header">
         <ng-content select="[txbShellHeader]"></ng-content>
       </header>
-      <div class="txb-shell__body">
-        <aside class="txb-shell__sidebar">
+      <div class="txb-shell-body">
+        <aside class="txb-shell-sidebar">
           <ng-content select="[txbShellSidebar]"></ng-content>
         </aside>
-        <main class="txb-shell__main">
-          <div class="txb-shell__container">
+        <main class="txb-shell-main">
+          <div class="txb-shell-container">
             <ng-content select="[txbShellMain]"></ng-content>
           </div>
         </main>
@@ -948,73 +894,82 @@ export default plugin(({ addComponents }) => {
 export class TxbAppShellComponent {}
 ```
 
-## Tailwind Plugin System
+## Styling Approach
 
-### Architecture Principle: Separation of Concerns
+### Use Tailwind Utilities with Theme Extensions
 
-**Components**: Only handle logic, templates, and class application
-**Tailwind Plugins**: Generate all CSS styles with design tokens
+Components use **pure Tailwind utility classes** that are extended in `tailwind.config.ts` to map to CSS variables from the theme system:
 
 ```typescript
-// WRONG - Styles in component
+// CORRECT - Tailwind utilities that map to theme CSS variables
 @Component({
   selector: 'txb-card',
-  styles: [`
-    .txb-card { background: var(--ds-card-bg); }
-  `]
+  template: `
+    <div class="bg-surface-0 border border-gray-200 rounded-lg shadow-sm text-text-primary">
+      <ng-content></ng-content>
+    </div>
+  `
 })
-
-// CORRECT - Styles in Tailwind plugin
-@Component({
-  selector: 'txb-card',
-  template: `<div class="txb-card">...</div>`
-  // No styles property
-})
+export class TxbCardComponent {}
 ```
 
-### Plugin Structure
+**Conditional classes with Angular class binding:**
+```typescript
+@Component({
+  selector: 'txb-pill',
+  template: `
+    <button 
+      class="border rounded-full px-3 py-1 text-sm font-medium"
+      [class.bg-surface-0]="!active"
+      [class.border-gray-400]="!active"
+      [class.text-text-primary]="!active"
+      [class.bg-accent-50]="active"
+      [class.border-accent-500]="active"
+      [class.text-accent-600]="active">
+      <ng-content></ng-content>
+    </button>
+  `
+})
+export class TxbPillComponent {
+  @Input() active = false;
+}
+```
+
+### Tailwind Configuration
+
+Extend Tailwind's theme to map semantic color names to CSS variables:
 
 ```typescript
-// tailwind/plugins/card.ts
-import plugin from 'tailwindcss/plugin';
-
-export default plugin(({ addComponents }) => {
-  addComponents({
-    '.txb-card': {
-      background: 'var(--ds-card-bg)',
-      border: '1px solid var(--ds-card-border)',
-      borderRadius: 'var(--ds-radius-lg)',
-      boxShadow: 'var(--ds-card-shadow)',
-      color: 'var(--ds-text-primary)'
-    },
-    '.txb-card--hover:hover': {
-      boxShadow: 'var(--ds-shadow-md)',
-      transform: 'translateY(-1px)'
+// tailwind.config.ts
+export default {
+  theme: {
+    extend: {
+      colors: {
+        brand: mapScale(shades, 'ds-brand'),    // brand-500 → var(--ds-brand-500)
+        gray: mapScale(shades, 'ds-gray'),      // gray-200 → var(--ds-gray-200)
+        accent: {
+          50: 'var(--ds-accent-50)',
+          500: 'var(--ds-accent-500)',          // accent-500 → var(--ds-accent-500)
+          600: 'var(--ds-accent-600)',
+        },
+        surface: {
+          0: 'var(--ds-surface-0)',             // surface-0 → var(--ds-surface-0)
+          50: 'var(--ds-app-background)',
+          200: 'var(--ds-gray-200)',
+        },
+        text: {
+          primary: 'var(--ds-text-primary)',     // text-text-primary → var(--ds-text-primary)
+          secondary: 'var(--ds-text-secondary)',
+          inverse: 'var(--ds-text-inverse)',
+        },
+        'card-rail': 'var(--ds-card-rail-color, var(--ds-accent-500))',
+      }
     }
-  });
-});
+  }
+}
 ```
 
-### Plugin Aggregation
-
-```typescript
-// tailwind/trexis-plugins.ts
-import base from './plugins/base';
-import shellLayout from './plugins/shell-layout';
-import card from './plugins/card';
-import pills from './plugins/pills';
-import topbar from './plugins/topbar';
-
-const trexisPlugins = [
-  base,
-  shellLayout,
-  card,
-  pills,
-  topbar,
-];
-
-export default trexisPlugins;
-```
+**Result:** Use semantic Tailwind classes like `bg-surface-0`, `text-text-primary`, `border-gray-200` instead of arbitrary values like `bg-[var(--ds-surface-0)]`.
 
 ## Import Patterns
 
@@ -1028,24 +983,24 @@ import {
   TxbCardComponent,
   TxbPillComponent,
   StylesInjectorComponent
-} from '@trexis/ui-sdk';
+} from '@treXis/ui-sdk';
 ```
 
 ### Atomic Entry Points (Tree Shaking)
 
 ```typescript
 // Import from specific atomic paths
-import { TxbPillComponent } from '@trexis/ui-sdk/atoms/pill';
-import { TxbIconButtonComponent } from '@trexis/ui-sdk/atoms/icon-button';
-import { TxbBrandLogoComponent } from '@trexis/ui-sdk/atoms/brand-logo';
+import { TxbPillComponent } from '@trexis/ui-sdk-atoms/pill';
+import { TxbIconButtonComponent } from '@trexis/ui-sdk-atoms/icon-button';
+import { TxbBrandLogoComponent } from '@trexis/ui-sdk-atoms/brand-logo';
 
-import { TxbCardComponent } from '@trexis/ui-sdk/molecules/card';
-import { TxbCardListItemComponent } from '@trexis/ui-sdk/molecules/card-list-item';
+import { TxbCardComponent } from '@trexis/ui-sdk-molecules/card';
+import { TxbCardListItemComponent } from '@trexis/ui-sdk-molecules/card-list-item';
 
-import { TxbAppShellComponent } from '@trexis/ui-sdk/organisms/app-shell';
-import { TxbTopbarComponent } from '@trexis/ui-sdk/organisms/topbar';
-import { TxbCardListComponent } from '@trexis/ui-sdk/organisms/card-list';
-import { TxbSectionHeaderComponent } from '@trexis/ui-sdk/organisms/section-header';
+import { TxbAppShellComponent } from '@trexis/ui-sdk-organisms/app-shell';
+import { TxbTopbarComponent } from '@trexis/ui-sdk-organisms/topbar';
+import { TxbCardListComponent } from '@trexis/ui-sdk-organisms/card-list';
+import { TxbSectionHeaderComponent } from '@trexis/ui-sdk-organisms/section-header';
 ```
 
 ## Implementation Examples
@@ -1054,14 +1009,14 @@ import { TxbSectionHeaderComponent } from '@trexis/ui-sdk/organisms/section-head
 
 ```typescript
 // apps/small-business-banking/src/app/app.component.ts
-import { StylesInjectorComponent } from '@trexis/ui-sdk';
+import { StylesInjectorComponent } from '@treXis/ui-sdk';
 
 @Component({
   selector: 'app-root',
   standalone: true,
   imports: [RouterOutlet, StylesInjectorComponent],
   template: `
-    <trexis-ui-sdk-styles />  <!-- Global CSS injection -->
+    <treXis-ui-sdk-styles />  <!-- Global CSS injection -->
     <router-outlet />
   `
 })
@@ -1072,7 +1027,7 @@ export class AppComponent {}
 
 ```typescript
 // apps/small-business-banking/src/app/shell/shell.component.ts
-import { TxbAppShellComponent } from '@trexis/ui-sdk';
+import { TxbAppShellComponent } from '@treXis/ui-sdk';
 
 @Component({
   selector: 'app-shell',
@@ -1106,7 +1061,7 @@ export class ShellComponent {
 
 ```typescript
 // apps/ui-header/src/app/header.component.ts
-import { TxbTopbarComponent, TxbBrandLogoComponent } from '@trexis/ui-sdk';
+import { TxbTopbarComponent, TxbBrandLogoComponent } from '@treXis/ui-sdk';
 
 @Component({
   selector: 'app-header',
@@ -1144,7 +1099,7 @@ import {
   TxbCardComponent,
   TxbCardListComponent,
   TxbPillComponent
-} from '@trexis/ui-sdk';
+} from '@treXis/ui-sdk';
 
 @Component({
   selector: 'accounts-transactions-widget',
@@ -1166,18 +1121,25 @@ import {
     </txb-section-header>
 
     <!-- Hero card with totals -->
-    <txb-card class="mb-4" variant="txb-card--hover">
-      <div class="txb-card__body">
-        <div class="txb-hero__head">
+    <txb-card [hoverable]="true" class="mb-4">
+      <div class="p-4">
+        <div class="flex items-start justify-between">
           <div>
-            <div class="txb-kicker">BANK ACCOUNTS ({{ accounts().length }})</div>
-            <div class="txb-total">{{ total() | currency }}</div>
-            <div class="txb-subtle">Available Balance</div>
+            <div class="text-xs font-semibold text-[var(--ds-text-secondary)] tracking-wide">
+              BANK ACCOUNTS ({{ accounts().length }})
+            </div>
+            <div class="text-3xl font-bold text-[var(--ds-text-primary)] mt-1">
+              {{ total() | currency }}
+            </div>
+            <div class="text-sm text-[var(--ds-text-secondary)] mt-1">
+              Available Balance
+            </div>
           </div>
           <!-- Sparkline visualization -->
-          <div class="txb-spark">
-            <svg viewBox="0 0 300 60">
-              <path [attr.d]="sparkPath()" class="txb-spark__path"></path>
+          <div class="w-32 h-16">
+            <svg viewBox="0 0 300 60" class="w-full h-full">
+              <path [attr.d]="sparkPath()" 
+                    class="fill-none stroke-[var(--ds-brand-500)] stroke-2" />
             </svg>
           </div>
         </div>
@@ -1219,42 +1181,45 @@ export class AccountsTransactionsWidgetComponent {
 
 ### Component Styles
 
-```css
-/* Generated by Tailwind plugins */
-.txb-card {
-  background: var(--ds-card-bg);
-  border: 1px solid var(--ds-card-border);
-  border-radius: var(--ds-radius-lg);
-  box-shadow: var(--ds-card-shadow);
-  color: var(--ds-text-primary);
-}
+Components use **semantic Tailwind utility classes** (extended in `tailwind.config.ts`):
 
-.txb-pill {
-  appearance: none;
-  background: var(--ds-surface-0);
-  border: 1px solid var(--ds-gray-400);
-  border-radius: 999px;
-  color: var(--ds-text-primary);
-  font: 500 14px/18px var(--ds-font-family);
-  padding: 8px 14px;
-}
+```html
+<!-- Card with semantic Tailwind utilities -->
+<div class="bg-surface-0 border border-gray-200 rounded-lg shadow-sm text-text-primary">
+  Card content
+</div>
 
-.txb-pill--active {
-  background: color-mix(in srgb, var(--ds-accent-500) 12%, white);
-  border-color: var(--ds-accent-500);
-}
+<!-- Pill with semantic Tailwind utilities -->
+<button class="appearance-none bg-surface-0 border border-gray-400 
+               rounded-full text-text-primary font-medium text-sm px-3.5 py-2">
+  Pill
+</button>
+
+<!-- Active pill state -->
+<button class="appearance-none bg-accent-50 border border-accent-500 
+               rounded-full text-accent-600 font-medium text-sm px-3.5 py-2">
+  Active Pill
+</button>
 ```
+
+**How it works:**
+- Tailwind config extends theme with semantic colors: `surface`, `text`, `accent`, `brand`, `gray`
+- Each maps to a CSS variable: `bg-surface-0` → `var(--ds-surface-0)`
+- CSS variables are defined in theme packages (`ui-theme-trexis`, `ui-theme-zifi`)
+- Change theme = change all colors automatically
 
 ## Build Process
 
 ### CSS Generation
 
-```bash
-# Generate Tailwind CSS with txb- utilities
-cd libs/ui/ui-sdk
-npm run tw:build
+Tailwind processes utilities at build time:
 
-# Output: styles.generated.css with all txb- classes
+```bash
+# Build UI SDK library
+nx build ui-sdk
+
+# Tailwind processes component templates and generates CSS
+# Output includes all used utilities and CSS variables
 ```
 
 ### Component Building
@@ -1280,13 +1245,13 @@ nx build small-business-banking
 ### Check Generated CSS
 
 ```bash
-# Verify txb- classes are generated
-grep "txb-" libs/ui/ui-sdk/src/styles.generated.css
+# Verify design system CSS variables are defined
+grep "\\-\\-ds-" libs/ui/ui-sdk/src/styles/txb-globals.css
 
 # Should show:
-# .txb-card{...}
-# .txb-pill{...}
-# .txb-shell{...}
+# --ds-brand-500: ...
+# --ds-surface-0: ...
+# --ds-text-primary: ...
 ```
 
 ### Check Component Exports
@@ -1297,7 +1262,7 @@ import {
   TxbCardComponent,
   TxbPillComponent,
   TxbAppShellComponent 
-} from '@trexis/ui-sdk';
+} from '@treXis/ui-sdk';
 
 console.log('Components loaded:', {
   TxbCardComponent,
@@ -1317,45 +1282,60 @@ console.log('Accent color:', getComputedStyle(root).getPropertyValue('--ds-accen
 
 ## Best Practices
 
-### 1. Always Use TXB Prefix
+### 1. Always Use txb- Prefix for Component Selectors
 
-```css
-/* Correct - UI SDK classes */
-.txb-card { }
-.txb-pill { }
+```html
+<!-- Correct - Component selectors -->
+<txb-card>...</txb-card>
+<txb-pill>...</txb-pill>
+<txb-app-shell>...</txb-app-shell>
 
-/* Incorrect - Missing prefix */
-.card { }
-.pill { }
+<!-- Incorrect - Missing prefix -->
+<card>...</card>
+<pill>...</pill>
 ```
 
-### 2. Follow BEM Conventions
+### 2. Use Semantic Tailwind Utilities
 
-```css
-/* Correct BEM structure */
-.txb-component { }
-.txb-component__element { }
-.txb-component--modifier { }
+```html
+<!-- Correct - Semantic Tailwind utilities (extended in tailwind.config.ts) -->
+<div class="bg-surface-0 text-text-primary border border-gray-200">
+  Content
+</div>
 
-/* Incorrect nesting */
-.txb-component-element { }
-.txb-component.modifier { }
+<!-- Avoid - Hardcoded color values -->
+<div class="bg-white text-black border border-slate-200">
+  Content
+</div>
+
+<!-- Avoid - Arbitrary CSS variable values -->
+<div class="bg-[var(--ds-surface-0)] text-[var(--ds-text-primary)]">
+  Content
+</div>
 ```
 
-### 3. Use CSS Variables
+**Why?** Tailwind config maps semantic names to CSS variables:
+- `bg-surface-0` → `var(--ds-surface-0)` (from Tailwind config)
+- `text-text-primary` → `var(--ds-text-primary)` (from Tailwind config)
+- Theme packages define the actual values
 
-```css
-/* Theme-aware styling */
-.txb-component {
-  background: var(--ds-surface-0);
-  color: var(--ds-text-primary);
-}
+### 3. Use Angular Class Binding for Conditional Styles
 
-/* Hardcoded colors */
-.txb-component {
-  background: #ffffff;
-  color: #111827;
-}
+```html
+<!-- Correct - Angular [class.x] binding with semantic Tailwind -->
+<button 
+  class="border rounded-full px-3 py-1"
+  [class.bg-accent-500]="active"
+  [class.bg-surface-0]="!active"
+  [class.border-accent-500]="active"
+  [class.border-gray-400]="!active">
+  Content
+</button>
+
+<!-- Avoid - String concatenation -->
+<button [class]="'border rounded-full ' + (active ? 'bg-accent-500' : 'bg-surface-0')">
+  Content
+</button>
 ```
 
 ### 4. Maintain Atomic Hierarchy
@@ -1363,10 +1343,10 @@ console.log('Accent color:', getComputedStyle(root).getPropertyValue('--ds-accen
 ```typescript
 /* Correct composition */
 // Organisms can use molecules and atoms
-import { TxbCardComponent } from '@trexis/ui-sdk/molecules/card';
+import { TxbCardComponent } from '@trexis/ui-sdk-molecules/card';
 
 // Molecules can use atoms
-import { TxbPillComponent } from '@trexis/ui-sdk/atoms/pill';
+import { TxbPillComponent } from '@trexis/ui-sdk-atoms/pill';
 
 /* Incorrect reverse dependency */
 // Atoms should NOT depend on molecules or organisms
@@ -1376,7 +1356,6 @@ import { TxbPillComponent } from '@trexis/ui-sdk/atoms/pill';
 
 - **[UI SDK README](../libs/ui/ui-sdk/README.md)** - Quick start and overview
 - **[Architecture Guide](../libs/ui/ui-sdk/docs/ARCHITECTURE.md)** - System design details
-- **[BEM Conventions](../libs/ui/ui-sdk/docs/BEM-CONVENTIONS.md)** - CSS naming standards
 - **[Token System](../libs/ui/ui-sdk/docs/TOKEN-SYSTEM.md)** - CSS variable reference
 - **[Component Guide](../libs/ui/ui-sdk/docs/COMPONENT-GUIDE.md)** - Usage examples
 - **[Atomic Design](../libs/ui/ui-sdk/docs/ATOMIC-DESIGN.md)** - Component hierarchy

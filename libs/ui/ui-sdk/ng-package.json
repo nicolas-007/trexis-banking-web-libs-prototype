@@ -15,6 +15,9 @@
     "@primeng/themes",
     "tailwindcss-primeui",
     "tailwind-merge",
-    "primeicons"
+    "primeicons",
+    "@trexis/business-accounts-transactions-sdk",
+    "@trexis/business-workspace-sdk",
+    "@trexis/domain-accounts-transactions-models"
   ]
 }

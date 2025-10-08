@@ -1,0 +1,3 @@
+mutation removeTenantUserActionConfiguration ($actionId:ID!){
+    removeTenantUserActionConfiguration(actionId: $actionId)
+}

@@ -1,0 +1,5 @@
+# mutation ValidatePayment {
+#     validatePayment(
+#         payment: {fromAccount: "test", executionDate: "03-29-2023", paymentType: INTERNAL_TRANSFER, transferTransactionInformation: {toAccount: "test", instructedAmount: {amount: "7.03", currencyCode: "USD"}}}
+#     )
+# }

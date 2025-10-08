@@ -1,10 +1,10 @@
-# Trexis UI SDK (TXB Design System)
+# treXis UI SDK (TXB Design System)
 
 A comprehensive, theme-driven UI component library for Angular microfrontend applications built on **Atomic Design** principles with complete brand switching capabilities.
 
 ## What is TXB Design System?
 
-**TXB** = **Trexis Design System**
+**TXB** = **treXis Design System**
 
 The **`txb-`** prefix represents our complete design system:
 
@@ -18,7 +18,7 @@ The **`txb-`** prefix represents our complete design system:
 ### Design System Components
 
 ```typescript
-// All Trexis Design System components use txb- prefix
+// All treXis Design System components use txb- prefix
 <txb-card>           // Design system card component
 <txb-pill>           // Design system pill component
 <txb-app-shell>      // Design system layout component
@@ -32,14 +32,14 @@ The **`txb-`** prefix represents our complete design system:
 
 ## Overview
 
-The Trexis UI SDK provides a complete component library organized by atomic design tiers with theme-driven styling via CSS variables. All components automatically adapt to different tenant brands without requiring rebuilds.
+The treXis UI SDK provides a complete component library organized by atomic design tiers with theme-driven styling via CSS variables. All components automatically adapt to different tenant brands without requiring rebuilds.
 
 ## Architecture
 
 ### Atomic Design Structure
 
 ```
-@trexis/ui-sdk/
+@treXis/ui-sdk/
 ├── atoms/           # Indivisible UI elements
 │   ├── brand-logo/     # Theme-aware logos
 │   ├── icon-button/    # Interactive buttons
@@ -68,7 +68,7 @@ The Trexis UI SDK provides a complete component library organized by atomic desi
 ### 1. Installation
 
 ```bash
-npm install @trexis/ui-sdk
+npm install @treXis/ui-sdk
 ```
 
 ### 2. Setup Styles
@@ -77,11 +77,11 @@ Add the styles injector to your app root:
 
 ```typescript
 // app.component.ts
-import { StylesInjectorComponent } from '@trexis/ui-sdk';
+import { StylesInjectorComponent } from '@treXis/ui-sdk';
 
 @Component({
   template: `
-    <trexis-ui-sdk-styles />  <!-- Injects global CSS -->
+    <treXis-ui-sdk-styles />  <!-- Injects global CSS -->
     <router-outlet />
   `
 })
@@ -96,19 +96,19 @@ import {
   TxbAppShellComponent,
   TxbCardComponent,
   TxbPillComponent 
-} from '@trexis/ui-sdk';
+} from '@treXis/ui-sdk';
 
 // Or import from specific atomic paths
-import { TxbPillComponent } from '@trexis/ui-sdk/atoms/pill';
-import { TxbCardComponent } from '@trexis/ui-sdk/molecules/card';
-import { TxbAppShellComponent } from '@trexis/ui-sdk/organisms/app-shell';
+import { TxbPillComponent } from '@trexis/ui-sdk-atoms/pill';
+import { TxbCardComponent } from '@trexis/ui-sdk-molecules/card';
+import { TxbAppShellComponent } from '@trexis/ui-sdk-organisms/app-shell';
 ```
 
 ### 4. Theme Integration
 
 ```typescript
 // app.config.ts
-import { provideBrandTheme } from '@trexis/theme-system-config';
+import { provideBrandTheme } from '@treXis/theme-system-config';
 import { tenantTheme } from '@company/ui-theme-tenant';
 
 export const appConfig = {
@@ -182,10 +182,10 @@ export const appConfig = {
 
 All UI SDK components and CSS classes use the **`txb-`** prefix:
 
-- **`txb-`** = **Trexis Design System prefix**
-- **Purpose**: Namespace for all Trexis Design System components and utilities
+- **`txb-`** = **treXis Design System prefix**
+- **Purpose**: Namespace for all treXis Design System components and utilities
 - **Scope**: All components, CSS classes, and design system utilities
-- **Benefits**: Prevents conflicts and clearly identifies Trexis Design System elements
+- **Benefits**: Prevents conflicts and clearly identifies treXis Design System elements
 
 ```typescript
 // Component selectors
@@ -537,7 +537,7 @@ export default plugin(({ addComponents }) => {
 Create your own theme by extending the base configuration:
 
 ```typescript
-import { BrandThemeConfig } from '@trexis/theme-system-config';
+import { BrandThemeConfig } from '@treXis/theme-system-config';
 
 export const customTenantTheme: BrandThemeConfig = {
   cssVars: {
@@ -573,26 +573,26 @@ import {
   TxbCardComponent,
   TxbPillComponent,
   StylesInjectorComponent
-} from '@trexis/ui-sdk';
+} from '@treXis/ui-sdk';
 ```
 
 ### Atomic Entry Points
 
 ```typescript
 // Atoms
-import { TxbPillComponent } from '@trexis/ui-sdk/atoms/pill';
-import { TxbIconButtonComponent } from '@trexis/ui-sdk/atoms/icon-button';
-import { TxbBrandLogoComponent } from '@trexis/ui-sdk/atoms/brand-logo';
+import { TxbPillComponent } from '@trexis/ui-sdk-atoms/pill';
+import { TxbIconButtonComponent } from '@trexis/ui-sdk-atoms/icon-button';
+import { TxbBrandLogoComponent } from '@trexis/ui-sdk-atoms/brand-logo';
 
 // Molecules
-import { TxbCardComponent } from '@trexis/ui-sdk/molecules/card';
-import { TxbCardListItemComponent } from '@trexis/ui-sdk/molecules/card-list-item';
+import { TxbCardComponent } from '@trexis/ui-sdk-molecules/card';
+import { TxbCardListItemComponent } from '@trexis/ui-sdk-molecules/card-list-item';
 
 // Organisms
-import { TxbAppShellComponent } from '@trexis/ui-sdk/organisms/app-shell';
-import { TxbTopbarComponent } from '@trexis/ui-sdk/organisms/topbar';
-import { TxbCardListComponent } from '@trexis/ui-sdk/organisms/card-list';
-import { TxbSectionHeaderComponent } from '@trexis/ui-sdk/organisms/section-header';
+import { TxbAppShellComponent } from '@trexis/ui-sdk-organisms/app-shell';
+import { TxbTopbarComponent } from '@trexis/ui-sdk-organisms/topbar';
+import { TxbCardListComponent } from '@trexis/ui-sdk-organisms/card-list';
+import { TxbSectionHeaderComponent } from '@trexis/ui-sdk-organisms/section-header';
 ```
 
 ## Contributing

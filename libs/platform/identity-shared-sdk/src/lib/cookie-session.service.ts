@@ -43,12 +43,9 @@ export class CookieSessionService {
       if (res?.csrfToken && res?.expiresIn) {
         this.set(res.csrfToken, res.expiresIn);
         this.scheduleRefresh(opts);
-        console.info('[CookieSession] refreshed');
       } else {
-        console.warn('[CookieSession] refresh response missing fields', res);
       }
     } catch (e) {
-      console.error('[CookieSession] refresh failed', e);
     }
   }
 }

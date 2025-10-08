@@ -1,0 +1,31 @@
+query getTenantEmployeeAssignedMessages ($cursor: String, $includeAllAssigned: Boolean, $statuses: [MessageThreadStatus]){
+  getTenantEmployeeAssignedMessages (cursor: $cursor, includeAllAssigned: $includeAllAssigned, statuses: $statuses){
+    totalItems
+    nextCursor
+    threads {
+        id
+        status
+        topic
+        updatedAt
+        userExternalId
+        userFirstName
+        userLastName
+        assignedToExternalUserId
+        assignedToFirstName
+        assignedToLastName
+        messages {
+            id
+            body
+            sentAt
+            draft
+            read
+            senderExternalUserId
+            receiverExternalUserId
+            senderFirstName
+            senderLastName
+            receiverFirstName
+            receiverLastName
+        }
+    }
+  }
+}

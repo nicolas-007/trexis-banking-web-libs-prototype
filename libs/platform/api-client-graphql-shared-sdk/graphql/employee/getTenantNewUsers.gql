@@ -1,0 +1,32 @@
+query getTenantNewUsers{
+  getTenantNewUsers {
+        entityProfiles {
+            type
+            id
+            fullname
+            firstname
+            lastname
+            addresses {
+                type
+                line1
+                line2
+                city
+                state
+                postalCode
+                country
+                primary
+            }
+            contactPoints {
+                id
+                type
+                name
+                value
+                primary
+            }
+            taxInformation {
+                type
+                taxId
+            }
+        }
+    }
+  }

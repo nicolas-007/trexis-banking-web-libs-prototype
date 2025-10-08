@@ -1,0 +1,6 @@
+query getSystemStatus{ 
+    getSystemStatus {
+        cacheStatus
+        coreStatus
+  }
+}

@@ -31,11 +31,9 @@ export class IdentityFacade implements IdentityClient {
   }));
 
   constructor() {
-    console.log('🏠 [IdentityFacade] constructor called');
     
     // Global for MFEs and interceptor (no DI cycle)
     (window as any).__trexis_identity_client__ = this;
-    console.log('🌐 [IdentityFacade] Made available globally');
 
     const configuredIdp = (window as any).__trexis_default_idp__;
     if (configuredIdp) {
@@ -52,7 +50,6 @@ export class IdentityFacade implements IdentityClient {
       take(1),
       shareReplay(1),
     ).subscribe(() => {
-      console.log('🎉 [IdentityFacade] Auth initialization complete (OIDC events)');
       this.markInitDone('oidc-events');
     });
   }
@@ -60,7 +57,6 @@ export class IdentityFacade implements IdentityClient {
   /** ---- NEW ---- */
   private markInitDone(reason: string) {
     if (!this.initResolved) {
-      console.log('ℹ️ [IdentityFacade] markInitDone ->', reason);
       this.resolve();
     }
   }
@@ -70,7 +66,6 @@ export class IdentityFacade implements IdentityClient {
     this.tenant = cfg;
     // Determine transport from config
     this.transport = this.determineTransport(this.activeIdp);
-    console.info('✅ [IdentityFacade] Tenant config set for IDP:', this.activeIdp, 'transport:', this.transport);
 
     // In COOKIE mode we do NOT run OIDC callback parsing, so resolve init now
     if (this.transport === 'cookie') {
@@ -82,7 +77,6 @@ export class IdentityFacade implements IdentityClient {
     const prev = this.activeIdp;
     this.activeIdp = idp;
     this.transport = this.determineTransport(idp);
-    console.log('🔄 [IdentityFacade] withIdp() called - changing to', idp, 'from', prev, 'transport:', this.transport);
     return this;
   }
 
@@ -148,7 +142,6 @@ export class IdentityFacade implements IdentityClient {
   }
 
   async login(opts?: { redirectPath?: string; prompt?: 'login'|'none'|'consent'|'select_account' }): Promise<void> {
-    console.log('🔐 [IdentityFacade] login() called with activeIdp:', this.activeIdp, 'transport:', this.transport);
     
     if (opts?.redirectPath) sessionStorage.setItem('post_login_url', opts.redirectPath);
 
@@ -163,7 +156,6 @@ export class IdentityFacade implements IdentityClient {
 
   /** Cookie login = build Azure authorize URL + PKCE by ourselves */
   private async cookieLogin(opts?: { prompt?: 'login'|'none'|'consent'|'select_account' }) {
-    console.log('🍪 [IdentityFacade] Starting cookie login with PKCE');
     
     const cfg = this.idpCfg('entra_cookie');
     const origin = document.location.origin;
@@ -177,7 +169,6 @@ export class IdentityFacade implements IdentityClient {
     const state = crypto.randomUUID().replace(/-/g, '');
     sessionStorage.setItem('state_entra_cookie', state);
 
-    console.log('🔐 [IdentityFacade] Generated PKCE challenge and state');
 
     const qp = new URLSearchParams({
       client_id: cfg.clientId,
@@ -192,12 +183,10 @@ export class IdentityFacade implements IdentityClient {
     if (opts?.prompt) qp.set('prompt', opts.prompt);
 
     const url = `${tenantAuthorize}?${qp.toString()}`;
-    console.log('🚀 [IdentityFacade] Redirecting to Azure:', url);
     window.location.assign(url);
   }
 
   async logout(): Promise<void> {
-    console.log('🚪 [IdentityFacade] logout() called for transport:', this.transport);
     
     if (this.transport === 'cookie') {
       // best-effort: clear CSRF and tell backend to clear cookies
@@ -211,7 +200,6 @@ export class IdentityFacade implements IdentityClient {
            }));
         }
       } catch (e) {
-        console.warn('⚠️ [IdentityFacade] Backend logout failed:', e);
       }
       localStorage.removeItem('csrfToken');
       sessionStorage.removeItem('pkce_verifier_entra_cookie');
@@ -222,7 +210,6 @@ export class IdentityFacade implements IdentityClient {
     try { 
       await firstValueFrom(this.oidc.logoffAndRevokeTokens(this.activeIdp)); 
     } catch (e) {
-      console.warn('⚠️ [IdentityFacade] OIDC logout failed:', e);
     }
   }
 
@@ -289,7 +276,6 @@ export class IdentityFacade implements IdentityClient {
   // Legacy methods for backward compatibility
   storeCsrf(token: string, expiresInSec: number): void {
     localStorage.setItem('csrfToken', token);
-    console.log('✅ [IdentityFacade] CSRF token stored, expires in:', expiresInSec, 'seconds');
   }
 
   getCsrf(): string | null { 
@@ -298,11 +284,9 @@ export class IdentityFacade implements IdentityClient {
 
   clearLocalTokens(): void {
     // This is handled by the pure cookie flow - no local tokens to clear
-    console.log('🧹 [IdentityFacade] clearLocalTokens called (no-op for cookie transport)');
   }
 
   startCookieRefreshTimer(): void {
     // This is handled by cookieSessionValid() calls from the guard
-    console.log('⏰ [IdentityFacade] startCookieRefreshTimer called (handled by guard refresh calls)');
   }
 }

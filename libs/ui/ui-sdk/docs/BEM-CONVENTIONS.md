@@ -32,10 +32,10 @@ This separation ensures consistent styling and optimal performance.
 All UI SDK classes use the **`txb-`** prefix:
 
 #### **What does `txb` mean?**
-- **`txb-`** = **Trexis Design System prefix**
-- **Purpose**: Namespace for all Trexis Design System components and utilities
+- **`txb-`** = **treXis Design System prefix**
+- **Purpose**: Namespace for all treXis Design System components and utilities
 - **Scope**: All components, CSS classes, and design system utilities in the UI SDK
-- **Benefits**: Prevents conflicts and clearly identifies Trexis Design System elements
+- **Benefits**: Prevents conflicts and clearly identifies treXis Design System elements
 
 #### **Why use a prefix?**
 - **🛡️ Conflict Prevention**: Prevents CSS class name collisions

@@ -1,0 +1,3 @@
+mutation createBanner($bannerRequest: BannerRequest!) {
+  createBanner(bannerRequest: $bannerRequest)
+}

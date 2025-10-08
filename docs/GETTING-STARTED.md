@@ -42,9 +42,9 @@ Host App (4200)
     ↓ loads dynamically
 Remote MFE (4201)
     ↓ imports
-UI Library (@trexis/ui-accounts-transactions)
+UI Library (@treXis/ui-accounts-transactions)
     ↓ consumes  
-Business SDK (@trexis/business-accounts-transactions-sdk)
+Business SDK (@treXis/business-accounts-transactions-sdk)
     ↓ depends on
 Platform SDKs (identity, data, state, graphql)
 ```
@@ -187,7 +187,7 @@ export class AccountsTransactionsWidgetComponent {
 // apps/accounts-transactions/src/app/remote-entry/remote-entry.component.ts
 @Component({
   imports: [AccountsTransactionsWidgetComponent],
-  template: `<trexis-accounts-transactions-widget />`
+  template: `<treXis-accounts-transactions-widget />`
 })
 export class RemoteEntryComponent {}
 ```
@@ -271,7 +271,7 @@ npx nx test ui-dashboard-ui
 
 1. **Build libraries first**: `npm run build:libs`
 2. **Check TypeScript paths**: Look at `tsconfig.base.json`
-3. **Verify import paths**: Use exact `@trexis/` paths
+3. **Verify import paths**: Use exact `@treXis/` paths
 
 ### Port Conflicts
 

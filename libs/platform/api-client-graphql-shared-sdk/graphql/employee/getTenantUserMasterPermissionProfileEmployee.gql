@@ -1,0 +1,39 @@
+query getTenantUserMasterPermissionProfileEmployee($externalUserId: String!) {
+    getTenantUserMasterPermissionProfileEmployee(externalUserId: $externalUserId) {
+        id
+        externalId
+        externalTenantId
+        externalUserId
+        defaultWorkspaceExternalId
+        type
+        isMaster
+        workspaces {
+            id
+        }
+        entitledEntities {
+            externalId
+            name
+            type
+            isPrimary
+            entitlementsGroups {
+                name
+                externalId
+            }
+        }
+        entitledAccounts {
+            externalId
+            externalEntityId
+            name
+            accountNumber
+            entitlementsGroups {
+                name
+                externalId
+            }
+        }
+        userEntitlementsGroups {
+            externalId
+            name
+        }
+        # name
+    }
+}

@@ -24,8 +24,6 @@ export const identityAuthInterceptor: HttpInterceptorFn = (req, next) => {
       const cfgAny    = (id as any).tenant?.idps?.[id.currentIdp?.()];
       const attachBearerToo = !!cfgAny?.cookie?.attachBearerToApi;
 
-      console.log('🔄 [AuthInterceptor] Processing request:', req.url);
-      console.log('🔄 [AuthInterceptor] Transport:', transport, 'Auth endpoint:', isAuthEndpoint);
 
       // add cookies for any gateway/API call
       const looksLikeApi =
@@ -36,7 +34,6 @@ export const identityAuthInterceptor: HttpInterceptorFn = (req, next) => {
       let nextReq = req;
       if (looksLikeApi) {
         nextReq = nextReq.clone({ withCredentials: true });
-        console.log('🍪 [AuthInterceptor] Added withCredentials for API call');
       }
 
       // If we *have* a token, we can add Bearer (hybrid). Never add to auth endpoints here.
@@ -48,12 +45,9 @@ export const identityAuthInterceptor: HttpInterceptorFn = (req, next) => {
 
         if (shouldAttach) {
           nextReq = nextReq.clone({ setHeaders: { Authorization: `Bearer ${token}` } });
-          console.log('🎫 [AuthInterceptor] Added Bearer token');
         } else if (token && transport === 'cookie' && !attachBearerToo) {
-          console.log('🍪 [AuthInterceptor] Cookie mode - skipping Bearer token (attachBearerToApi: false)');
         }
       } else {
-        console.log('🔒 [AuthInterceptor] Auth endpoint - skipping Bearer token');
       }
 
       return next(nextReq);

@@ -3,6 +3,22 @@
   "sourceRoot": "libs/ui/ui-sdk/src",
   "projectType": "library",
   "targets": {
+    "build": {
+      "executor": "@nx/angular:package",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "options": {
+        "project": "libs/ui/ui-sdk/ng-package.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/ui/ui-sdk/tsconfig.lib.prod.json"
+        },
+        "development": {
+          "tsConfig": "libs/ui/ui-sdk/tsconfig.lib.json"
+        }
+      },
+      "defaultConfiguration": "production"
+    },
     "build-css": {
       "executor": "nx:run-commands",
       "options": {
@@ -15,18 +31,18 @@
         "command": "cd libs/ui/ui-sdk && npm run tw:watch"
       }
     },
-    "build": {
-      "executor": "@nx/angular:package",
-      "dependsOn": ["build-css"],
+    "nx-release-publish": {
       "options": {
-        "project": "libs/ui/ui-sdk/ng-package.json"
-      },
-      "outputs": ["{workspaceRoot}/dist/libs/ui/ui-sdk"]
+        "packageRoot": "dist/{projectRoot}"
+      }
     },
     "test": {
       "executor": "@nx/jest:jest",
       "options": { "jestConfig": "libs/ui/ui-sdk/jest.config.ts" },
       "outputs": ["{workspaceRoot}/coverage/libs/ui/ui-sdk"]
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
     }
   },
   "tags": []

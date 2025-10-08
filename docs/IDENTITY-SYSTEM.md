@@ -209,7 +209,7 @@ import { routes } from './app/app.routes';
 import { 
   provideIdentitySdk, 
   identityAuthInterceptor 
-} from '@trexis/platform/identity-shared-sdk';
+} from '@treXis/platform/identity-shared-sdk';
 
 bootstrapApplication(AppComponent, {
   providers: [
@@ -232,7 +232,7 @@ import {
   CallbackComponent, 
   authCanMatch, 
   authCanActivate 
-} from '@trexis/platform/identity-shared-sdk';
+} from '@treXis/platform/identity-shared-sdk';
 
 export const routes: Routes = [
   // Public callback route
@@ -263,7 +263,7 @@ export const routes: Routes = [
 
 ```typescript
 import { Component, inject } from '@angular/core';
-import { IdentityFacade } from '@trexis/platform/identity-shared-sdk';
+import { IdentityFacade } from '@treXis/platform/identity-shared-sdk';
 
 @Component({
   selector: 'app-auth-demo',
@@ -532,7 +532,7 @@ export default withNativeFederation({
   name: 'your-app-name',
   
   shared: {
-    '@trexis/platform/identity-shared-sdk': { 
+    '@treXis/platform/identity-shared-sdk': { 
       singleton: true, 
       strictVersion: false 
     },
@@ -584,7 +584,7 @@ import { Component } from '@angular/core';
   `
 })
 export class RemoteAuthAwareComponent {
-  private identity = (window as any).__trexis_identity_client__;
+  private identity = (window as any).__treXis_identity_client__;
   
   isAuthenticated = false;
   user: any = null;
@@ -635,7 +635,7 @@ this.identity.onAuthStateChanged(({ idp, authenticated }) => {
 });
 
 // Manual listening in remotes
-const channel = new BroadcastChannel('trexis-auth');
+const channel = new BroadcastChannel('treXis-auth');
 channel.addEventListener('message', ({ data }) => {
   console.log('Auth state from another MFE:', data);
   // Update local state accordingly
@@ -657,13 +657,13 @@ channel.addEventListener('message', ({ data }) => {
 **Solutions**:
 ```typescript
 // Check config loading
-console.log('Config URL:', window.__trexis_config_url__);
+console.log('Config URL:', window.__treXis_config_url__);
 
 // Verify facade initialization
-console.log('Identity client:', window.__trexis_identity_client__);
+console.log('Identity client:', window.__treXis_identity_client__);
 
 // Check transport detection
-const identity = window.__trexis_identity_client__;
+const identity = window.__treXis_identity_client__;
 console.log('Transport:', identity?.getActiveTransport());
 ```
 
@@ -675,7 +675,7 @@ console.log('Transport:', identity?.getActiveTransport());
 **Solution**: Interceptor uses global window object instead of DI:
 ```typescript
 // Correct approach
-const identity = (window as any).__trexis_identity_client__;
+const identity = (window as any).__treXis_identity_client__;
 
 // Causes circular dependency  
 const identity = inject(IdentityFacade);
@@ -731,13 +731,13 @@ await identity.cookieSessionValid();
 **Solutions**:
 ```typescript
 // Check global availability
-console.log('Global identity:', window.__trexis_identity_client__);
+console.log('Global identity:', window.__treXis_identity_client__);
 
 // Verify federation sharing
 // Ensure identity-shared-sdk is marked as singleton: true
 
 // Import guards in remote routes
-import { authCanMatch, authCanActivate } from '@trexis/platform/identity-shared-sdk';
+import { authCanMatch, authCanActivate } from '@treXis/platform/identity-shared-sdk';
 ```
 
 ### Debug Mode

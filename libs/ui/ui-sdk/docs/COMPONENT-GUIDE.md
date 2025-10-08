@@ -19,8 +19,8 @@ This separation ensures optimal performance, consistency, and multi-tenant flexi
 
 All UI SDK components and CSS classes use the **`txb-`** prefix:
 
-- **`txb-`** = **Trexis Design System prefix**
-- **Purpose**: Namespace for all Trexis Design System components and utilities
+- **`txb-`** = **treXis Design System prefix**
+- **Purpose**: Namespace for all treXis Design System components and utilities
 - **Scope**: All components, CSS classes, and design system utilities
 - **Multi-tenant safe**: Design system works with any tenant brand configuration
 
@@ -50,9 +50,9 @@ All UI SDK components and CSS classes use the **`txb-`** prefix:
 
 ```typescript
 // TypeScript class names use TxbXxxComponent pattern
-import { TxbCardComponent } from '@trexis/ui-sdk/molecules/card';
-import { TxbPillComponent } from '@trexis/ui-sdk/atoms/pill';
-import { TxbAppShellComponent } from '@trexis/ui-sdk/organisms/app-shell';
+import { TxbCardComponent } from '@trexis/ui-sdk-molecules/card';
+import { TxbPillComponent } from '@trexis/ui-sdk-atoms/pill';
+import { TxbAppShellComponent } from '@trexis/ui-sdk-organisms/app-shell';
 ```
 
 ### Component Variants
@@ -125,7 +125,7 @@ Interactive filter/tag component for selections.
 #### Basic Usage
 
 ```typescript
-import { TxbPillComponent } from '@trexis/ui-sdk/atoms/pill';
+import { TxbPillComponent } from '@trexis/ui-sdk-atoms/pill';
 
 @Component({
   imports: [TxbPillComponent],
@@ -184,7 +184,7 @@ Interactive icon-only button for actions.
 #### Basic Usage
 
 ```typescript
-import { TxbIconButtonComponent } from '@trexis/ui-sdk/atoms/icon-button';
+import { TxbIconButtonComponent } from '@trexis/ui-sdk-atoms/icon-button';
 
 @Component({
   imports: [TxbIconButtonComponent],
@@ -215,7 +215,7 @@ Theme-aware brand logo component.
 #### Basic Usage
 
 ```typescript
-import { TxbBrandLogoComponent } from '@trexis/ui-sdk/atoms/brand-logo';
+import { TxbBrandLogoComponent } from '@trexis/ui-sdk-atoms/brand-logo';
 
 @Component({
   imports: [TxbBrandLogoComponent],
@@ -246,7 +246,7 @@ Flexible content container with consistent styling.
 #### Basic Usage
 
 ```typescript
-import { TxbCardComponent } from '@trexis/ui-sdk/molecules/card';
+import { TxbCardComponent } from '@trexis/ui-sdk-molecules/card';
 
 @Component({
   imports: [TxbCardComponent],
@@ -318,7 +318,7 @@ Structured list item for displaying data rows.
 #### Basic Usage
 
 ```typescript
-import { TxbCardListItemComponent } from '@trexis/ui-sdk/molecules/card-list-item';
+import { TxbCardListItemComponent } from '@trexis/ui-sdk-molecules/card-list-item';
 
 @Component({
   imports: [TxbCardListItemComponent],
@@ -351,7 +351,7 @@ Complete application layout with header, sidebar, and main content areas.
 #### Basic Usage
 
 ```typescript
-import { TxbAppShellComponent } from '@trexis/ui-sdk/organisms/app-shell';
+import { TxbAppShellComponent } from '@trexis/ui-sdk-organisms/app-shell';
 
 @Component({
   imports: [TxbAppShellComponent, RouterOutlet],
@@ -402,7 +402,7 @@ Navigation header with logo, menu items, and actions.
 #### Basic Usage
 
 ```typescript
-import { TxbTopbarComponent } from '@trexis/ui-sdk/organisms/topbar';
+import { TxbTopbarComponent } from '@trexis/ui-sdk-organisms/topbar';
 
 @Component({
   imports: [TxbTopbarComponent],
@@ -432,7 +432,7 @@ export class HeaderComponent {
 #### Properties
 
 ```typescript
-@Input() brandName: string = 'Trexis';   // Brand name display
+@Input() brandName: string = 'treXis';   // Brand name display
 @Input() variant: 'brand' | 'surface' = 'brand';  // Visual variant
 @Input() navItems: TxbNavItem[] = [];    // Navigation items
 @Output() navSelected = new EventEmitter<TxbNavItem>();
@@ -445,7 +445,7 @@ Complete list display with cards and items.
 #### Basic Usage
 
 ```typescript
-import { TxbCardListComponent } from '@trexis/ui-sdk/organisms/card-list';
+import { TxbCardListComponent } from '@trexis/ui-sdk-organisms/card-list';
 
 @Component({
   imports: [TxbCardListComponent],
@@ -478,7 +478,7 @@ Page section header with title and action slots.
 #### Basic Usage
 
 ```typescript
-import { TxbSectionHeaderComponent } from '@trexis/ui-sdk/organisms/section-header';
+import { TxbSectionHeaderComponent } from '@trexis/ui-sdk-organisms/section-header';
 
 @Component({
   imports: [TxbSectionHeaderComponent],
@@ -639,7 +639,7 @@ export class DynamicComponent implements OnInit {
   ngOnInit() {
     // Read current theme from CSS variables
     const root = document.documentElement;
-    this.currentTheme = root.getAttribute('data-theme') || 'trexis';
+    this.currentTheme = root.getAttribute('data-theme') || 'treXis';
     this.brandColor = getComputedStyle(root).getPropertyValue('--ds-brand-500');
   }
 }
@@ -1050,7 +1050,7 @@ describe('Theme Switching', () => {
 ```typescript
 @Component({
   template: `
-    <trexis-ui-sdk-styles />  <!-- Must be present -->
+    <treXis-ui-sdk-styles />  <!-- Must be present -->
     <router-outlet />
   `
 })
@@ -1095,10 +1095,10 @@ cd libs/ui/ui-sdk && npm run tw:build
 
 ```typescript
 // ✅ Specific import
-import { TxbCardComponent } from '@trexis/ui-sdk/molecules/card';
+import { TxbCardComponent } from '@trexis/ui-sdk-molecules/card';
 
 // ❌ Barrel import (larger bundle)
-import { TxbCardComponent } from '@trexis/ui-sdk';
+import { TxbCardComponent } from '@treXis/ui-sdk';
 ```
 
 #### Slow Theme Switching
@@ -1112,7 +1112,7 @@ import { TxbCardComponent } from '@trexis/ui-sdk';
 }
 
 /* ❌ Slow class-based theming */
-.theme-trexis .component {
+.theme-treXis .component {
   background: #0A2E3C;
 }
 .theme-zifi .component {

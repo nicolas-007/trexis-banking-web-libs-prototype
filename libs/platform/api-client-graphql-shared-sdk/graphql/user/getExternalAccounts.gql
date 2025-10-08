@@ -1,0 +1,22 @@
+query listExternalAccounts($workspaceID: ID!, $masked: Boolean, $location: Location!) {
+  listAccounts(workspaceID: $workspaceID,masked: $masked,
+    location: $location) {
+        id
+        name
+        type
+        number
+        dateClosed
+        source
+        status
+        currencyCode
+        preferences {
+          name
+          value
+        }
+        PaymentNetworks {
+          allowTo
+          allowFrom
+          type
+        }
+    }
+}

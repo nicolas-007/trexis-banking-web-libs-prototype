@@ -1,0 +1,27 @@
+mutation createTenantEntitlementGroup ($input: EntitlementsGroupsInput) {
+  createTenantEntitlementGroup(entitlementGroup: $input) {
+
+    externalParentId
+    localized
+    inherited
+    externalId
+    externalTenantId
+    name
+    segments
+    itemTypes
+    userTypes
+    entitlements {
+        externalId
+        permissions
+        functionDefinition {
+            externalId
+            externalTenantId
+            group
+            value
+            category
+            types
+        }
+    }
+    
+  }
+}

@@ -1,0 +1,19 @@
+query listAuditMessagesSearch ($startDateTime: String, $endDateTime: String, $cursor: String, $searchFilters: [searchFilter!]!){
+  listAuditMessagesSearch(startDateTime: $startDateTime, endDateTime: $endDateTime, cursor: $cursor, searchFilters: $searchFilters) {
+      nextCursor
+      messages {
+        id
+        description
+        permission
+        messageCategory
+        messageStatus
+        messageType
+        createdDate
+        userAgent
+        sessionState
+        showInFeed
+        metaData
+      }
+      totalItems
+  }
+}

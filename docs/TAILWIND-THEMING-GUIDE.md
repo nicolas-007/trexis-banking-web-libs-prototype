@@ -54,8 +54,8 @@ The TXB Design System now uses:
 All theming is driven by CSS variables with the `--ds-*` prefix:
 
 ```typescript
-// libs/ui-theme-trexis/src/lib/theme.ts
-export const trexisCssVars: Record<string, string> = {
+// libs/ui-theme-treXis/src/lib/theme.ts
+export const treXisCssVars: Record<string, string> = {
   // Brand colors (primary brand identity)
   '--ds-brand-50': '#E7F3F7',   '--ds-brand-100': '#D0E7EF',
   '--ds-brand-200': '#A2CFDF',  '--ds-brand-300': '#74B7CF',
@@ -110,8 +110,8 @@ export const trexisCssVars: Record<string, string> = {
 ### PrimeNG Preset Integration
 
 ```typescript
-// libs/ui-theme-trexis/src/lib/theme.ts
-export const trexisPreset = definePreset({ preset: 'lara' }, {
+// libs/ui-theme-treXis/src/lib/theme.ts
+export const treXisPreset = definePreset({ preset: 'lara' }, {
   semantic: {
     primary: {
       50:'var(--ds-brand-50)', 100:'var(--ds-brand-100)', 200:'var(--ds-brand-200)',
@@ -402,14 +402,14 @@ When Tailwind utilities aren't sufficient, create component-specific CSS files:
 ### SVG Icons with CSS Variables
 
 ```typescript
-// libs/ui-theme-trexis/src/lib/theme.ts
+// libs/ui-theme-treXis/src/lib/theme.ts
 const TREXIS_ACCOUNTS_SVG = `
 <svg xmlns="http://www.w3.org/2000/svg" width="26" height="25" viewBox="0 0 26 25" fill="none">
   <path d="M19.65 6.6H16.8V4.8C16.8..." fill="currentColor"/>
 </svg>
 `.trim();
 
-export const trexisCssVars: Record<string, string> = {
+export const treXisCssVars: Record<string, string> = {
   // SVG icons as data URLs
   '--ds-icon-accounts': dataUrl(TREXIS_ACCOUNTS_SVG),
   '--ds-icon-move-money': dataUrl(TREXIS_MOVE_MONEY_SVG),
@@ -643,7 +643,7 @@ export const themeCssVars = {
 };
 
 // 3. Verify theme is applied in host app
-provideBrandTheme(trexisTheme) // Must be in providers
+provideBrandTheme(treXisTheme) // Must be in providers
 ```
 
 ### PrimeNG Components Not Themed

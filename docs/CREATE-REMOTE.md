@@ -46,10 +46,10 @@ Create `apps/new-remote/src/app/remote-entry/remote-entry.component.ts`:
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 // Import your UI component here when ready
-// import { YourWidgetComponent } from '@trexis/ui-your-module';
+// import { YourWidgetComponent } from '@treXis/ui-your-module';
 
 @Component({
-  selector: 'trexis-remote-entry',
+  selector: 'treXis-remote-entry',
   standalone: true,
   imports: [CommonModule], // Add YourWidgetComponent here when ready
   template: `
@@ -224,10 +224,10 @@ Once you have a UI library component ready:
 ```typescript
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { YourWidgetComponent } from '@trexis/ui-your-module';
+import { YourWidgetComponent } from '@treXis/ui-your-module';
 
 @Component({
-  selector: 'trexis-remote-entry',
+  selector: 'treXis-remote-entry',
   standalone: true,
   imports: [CommonModule, YourWidgetComponent],
   template: `<your-widget-component />`

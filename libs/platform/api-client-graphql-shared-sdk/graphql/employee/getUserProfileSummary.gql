@@ -1,0 +1,39 @@
+query getUserProfileSummary ($externalUserId: ID!, $externalTenantId: String!) {
+  getUserProfileSummary(externalUserId: $externalUserId, externalTenantId: $externalTenantId) {
+    userProfile {
+      username
+      userType
+      status
+      idpStatus
+      fullName
+      firstName
+      lastName
+      lastLogin
+      entities {
+        primary
+        name
+        externalId
+      }
+    }
+    entitledEntityAccounts {
+        entity
+        {
+            name
+            externalId
+        }
+      accounts {
+        status
+        messages
+        totalItems
+        nextCursor
+        accounts {
+          status
+          id
+          number
+          name
+    
+        }
+      }
+    }
+  }
+}

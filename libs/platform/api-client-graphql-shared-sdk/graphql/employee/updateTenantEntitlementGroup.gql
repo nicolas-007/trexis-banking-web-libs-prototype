@@ -1,0 +1,27 @@
+mutation updateTenantEntitlementGroup ($externalEntitlementsGroupId: String!, $input: EntitlementsGroupsInput) {
+  updateTenantEntitlementGroup(externalEntitlementsGroupId: $externalEntitlementsGroupId,  entitlementGroup: $input) {
+
+    externalParentId
+    localized
+    inherited
+    externalId
+    externalTenantId
+    name
+    itemTypes
+    userTypes
+    segments
+    entitlements {
+        externalId
+        permissions
+        functionDefinition {
+            externalId
+            externalTenantId
+            group
+            value
+            category
+            types
+        }
+    }
+    
+  }
+}

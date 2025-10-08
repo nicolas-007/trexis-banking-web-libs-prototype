@@ -1,0 +1,11 @@
+query listThreadAssignableBankAdministrators ($cursor: String, $threadIds: [String]){
+  listThreadAssignableBankAdministrators (cursor: $cursor, threadIds: $threadIds){
+    totalItems
+    nextCursor
+    users {
+        firstName
+        lastName,
+        externalId
+    }
+  }
+}

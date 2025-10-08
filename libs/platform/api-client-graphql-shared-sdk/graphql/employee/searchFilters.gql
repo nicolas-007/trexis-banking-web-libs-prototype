@@ -1,0 +1,99 @@
+query searchFilter($facetList: [Facet!]!, $includeEnrolled: Boolean!, $searchFilters: [searchFilter!]!) {
+    search(facetList: $facetList, includeEnrolled: $includeEnrolled
+    searchFilters: $searchFilters
+  ) {
+            searchResultList{
+                status
+                totalItems
+                results {
+                    facet
+                    isEnrolled
+                    account {
+                        id
+                        type
+                        number
+                        name
+                        balances {
+                            availableBalance
+                            currentBalance
+                        }
+                        metaData{
+            additional{
+                name
+                value
+            }
+          }
+                    }
+                    profile {
+                        id
+                        fullname
+                        firstname
+                        lastname
+                        metaData{
+            additional{
+                name
+                value
+            }
+          }
+                        taxInformation {
+                            type
+                            taxId
+                        }
+                        preferences {
+                            name
+                            value
+                        }
+                        addresses{
+                            type 
+                            line1
+                            line2
+                            line3
+                            city
+                            state
+                            postalCode
+                            country
+                            primary
+                        }
+                        contactPoints {
+            type
+            name
+            value
+            primary
+          }
+                    }
+                    entity {
+                        id
+                        name
+                        metaData{
+            additional{
+                name
+                value
+            }
+          }
+                        taxInformation {
+                            type
+                            taxId
+                        }
+                        addresses{
+                            type 
+                            line1
+                            line2
+                            line3
+                            city
+                            state
+                            postalCode
+                            country
+                            primary
+                        }
+                        contactPoints {
+            type
+            name
+            value
+            primary
+          }
+                    }
+                }
+
+            }    
+    }
+}

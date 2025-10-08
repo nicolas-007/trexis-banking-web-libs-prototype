@@ -9,7 +9,7 @@ npm install angular-auth-oidc-client
 
 ```typescript
 // main.ts
-import { provideIdentitySdk, identityAuthInterceptor } from '@trexis/platform/identity-shared-sdk';
+import { provideIdentitySdk, identityAuthInterceptor } from '@treXis/platform/identity-shared-sdk';
 
 bootstrapApplication(AppComponent, {
   providers: [
@@ -25,7 +25,7 @@ bootstrapApplication(AppComponent, {
 ### 2. Configure Routes
 ```typescript
 // app.routes.ts
-import { CallbackComponent, authCanMatch, authCanActivate } from '@trexis/platform/identity-shared-sdk';
+import { CallbackComponent, authCanMatch, authCanActivate } from '@treXis/platform/identity-shared-sdk';
 
 export const routes: Routes = [
   { path: 'auth/callback', component: CallbackComponent },
@@ -52,7 +52,7 @@ export const routes: Routes = [
 
 ### Basic Authentication
 ```typescript
-import { IdentityFacade } from '@trexis/platform/identity-shared-sdk';
+import { IdentityFacade } from '@treXis/platform/identity-shared-sdk';
 
 @Component({...})
 export class AuthComponent {
@@ -146,7 +146,7 @@ if (transport === 'oidc') {
 // federation.config.js (Host & Remotes)
 export default withNativeFederation({
   shared: {
-    '@trexis/platform/identity-shared-sdk': { singleton: true },
+    '@treXis/platform/identity-shared-sdk': { singleton: true },
     'angular-auth-oidc-client': { singleton: true },
     '@angular/core': { singleton: true },
     '@angular/common': { singleton: true },
@@ -159,7 +159,7 @@ export default withNativeFederation({
 ```typescript
 // Remote component
 export class RemoteComponent {
-  private identity = (window as any).__trexis_identity_client__;
+  private identity = (window as any).__treXis_identity_client__;
 
   async ngOnInit() {
     if (this.identity) {
@@ -175,8 +175,8 @@ export class RemoteComponent {
 ### Issue: initDone never resolves
 ```typescript
 // Debug initialization
-console.log('Config URL:', window.__trexis_config_url__);
-console.log('Identity client:', window.__trexis_identity_client__);
+console.log('Config URL:', window.__treXis_config_url__);
+console.log('Identity client:', window.__treXis_identity_client__);
 ```
 
 ### Issue: Circular dependency error
@@ -185,7 +185,7 @@ console.log('Identity client:', window.__trexis_identity_client__);
 const identity = inject(IdentityFacade);
 
 // Use global reference
-const identity = (window as any).__trexis_identity_client__;
+const identity = (window as any).__treXis_identity_client__;
 ```
 
 ### Issue: Token validation failed

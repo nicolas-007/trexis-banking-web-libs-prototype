@@ -1,0 +1,21 @@
+query getTenantRuleSetById($externalTenantId: String!, $internalRuleSetId: String!){
+    getTenantRuleSetById(externalTenantId: $externalTenantId, internalRuleSetId: $internalRuleSetId) {
+        externalId
+        name
+        inherited
+        localized
+        segment
+        functionDefinition {
+            externalId
+            group
+            value
+            category
+        }
+        limits{
+            frequency
+            debitAmount
+            creditAmount
+            count
+        }
+    }
+}

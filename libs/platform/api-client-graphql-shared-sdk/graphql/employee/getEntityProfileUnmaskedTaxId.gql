@@ -1,0 +1,10 @@
+query getEntityProfileUnmaskedTaxId($tenantId: String!, $externalEntityProfileId: String!, $masked: Boolean) {
+    getEntityProfileDetails(tenantId: $tenantId, externalEntityProfileId: $externalEntityProfileId, masked: $masked) {
+        entityProfile {
+            taxInformation {
+                type
+                taxId
+            }
+        }
+    }
+  }

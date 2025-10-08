@@ -1,0 +1,11 @@
+query listEmployeeEntitlements{
+    listEmployeeEntitlements {
+        functionDefinition {
+            types
+            value
+            category
+        }      
+        permissions
+        
+    }
+}

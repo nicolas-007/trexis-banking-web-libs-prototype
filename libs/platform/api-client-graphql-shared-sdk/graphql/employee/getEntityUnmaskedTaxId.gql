@@ -1,0 +1,9 @@
+query getEntityUnmaskedTaxId($tenantId: String!, $externalEntityId: String!, $masked: Boolean) {
+    getEntityDetails(tenantId: $tenantId, externalEntityId: $externalEntityId, masked: $masked) {
+        entity {
+            taxInformation {
+                taxId
+            }
+        }
+    }
+  }

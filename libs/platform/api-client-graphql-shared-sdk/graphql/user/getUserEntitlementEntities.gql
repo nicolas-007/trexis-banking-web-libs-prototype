@@ -1,0 +1,14 @@
+query getUserEntitlementEntities {
+  getUserEntitlementEntities {
+    status
+    messages
+    totalItems
+    nextCursor
+    entities {
+        externalId
+        tenantId
+        type
+        subtype
+    }
+  }
+}

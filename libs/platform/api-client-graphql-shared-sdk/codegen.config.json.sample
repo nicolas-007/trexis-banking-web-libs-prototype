@@ -1,0 +1,12 @@
+{
+  "userSchemaUrl": "https://graphql.dev.trexis.cloud/user",
+  "employeeSchemaUrl": "https://graphql.dev.trexis.cloud/employee",
+  "bearer": "REPLACE_WITH_LOCAL_DEV_TOKEN",
+  "extraHeaders": {
+    "_comment": "Add these if the endpoint requires them during introspection:",
+    "_example_x_id_token": "ID_TOKEN_IF_REQUIRED",
+    "_example_x_session_id": "OPAQUE_SID_IF_REQUIRED"
+  }
+}
+
+

@@ -1,0 +1,92 @@
+mutation SignPayment(
+    $fromAccount:String!
+    $executionDate:String!
+    $paymentType:PaymentType!
+    $amount:String!
+    $currencyCode:String!
+    $toAccount:String
+    $accountType:AccountType
+    $accountCategory:AccountCategory
+    $firstName:String
+    $lastName:String
+    $businessName:String
+    $routingNumber:String
+    $accountNumber:String
+    $memo:String
+    ) {
+    signPayment(
+        payment: {
+            fromAccount: $fromAccount
+            executionDate: $executionDate
+            paymentType: $paymentType
+            memo: $memo
+            transferTransactionInformation: {
+                toAccount: $toAccount
+                firstName: $firstName
+                lastName: $lastName
+                businessName: $businessName
+                routingNumber: $routingNumber
+                accountNumber: $accountNumber
+                accountType: $accountType
+                accountCategory: $accountCategory
+                instructedAmount: {
+                    amount: $amount
+                    currencyCode: $currencyCode
+                }
+            }
+        }
+    ) {
+        digitalSignature
+        idempotencyKey
+        consentDetails {
+            consentRequired
+            disclosureVersion
+            disclosureContent
+        }
+    }
+}
+mutation ExecutePayment(
+    $digitalSignature:String!
+    $idempotencyKey:String!
+    $fromAccount:String!
+    $executionDate:String!
+    $paymentType:PaymentType!
+    $amount:String!
+    $currencyCode:String!
+    $toAccount:String
+    $accountType:AccountType
+    $accountCategory:AccountCategory
+    $firstName:String
+    $lastName:String
+    $businessName:String
+    $routingNumber:String
+    $accountNumber:String
+    $memo:String
+    ) {
+    executePayment(
+        payment: {
+            digitalSignature: $digitalSignature
+            idempotencyKey: $idempotencyKey
+            fromAccount: $fromAccount
+            executionDate: $executionDate
+            paymentType: $paymentType
+            memo: $memo
+            transferTransactionInformation: {
+                toAccount: $toAccount
+                firstName: $firstName
+                lastName: $lastName
+                businessName: $businessName
+                routingNumber: $routingNumber
+                accountNumber: $accountNumber
+                accountType: $accountType
+                accountCategory: $accountCategory
+                instructedAmount: {
+                    amount: $amount
+                    currencyCode: $currencyCode
+                }
+            }
+        }
+    ) {
+       exchangeTransactionId
+    }
+}

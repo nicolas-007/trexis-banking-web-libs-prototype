@@ -1,0 +1,3 @@
+mutation updateThreadStatus ($threadId: String!, $status: MessageThreadStatus!){
+  updateThreadStatus (threadId: $threadId, status: $status)
+}

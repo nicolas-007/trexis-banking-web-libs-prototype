@@ -1,7 +1,6 @@
 /* Company Pill - PrimeNG p-button with custom pill styling using Tailwind */
 
 .company-pill.p-button {
-  /* Override PrimeNG button to match your exact design */
   @apply inline-flex items-center gap-2.5 px-2.5 py-[7px] h-[29px];
   @apply bg-gray-100 rounded-[23px] cursor-pointer;
   @apply text-xs font-medium text-text-primary;

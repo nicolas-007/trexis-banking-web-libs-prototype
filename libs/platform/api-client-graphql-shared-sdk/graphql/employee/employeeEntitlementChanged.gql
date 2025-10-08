@@ -1,0 +1,10 @@
+subscription EmployeeEntitlementChanged {
+    employeeEntitlementChanged {
+        functionDefinition {
+            types
+            value
+            category
+        }
+        permissions
+    }
+}

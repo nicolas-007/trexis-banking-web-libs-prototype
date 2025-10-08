@@ -1,3 +1,5 @@
+@layer primeng, tailwind-base, tailwind-utilities;
+
 /* Tailwind layers */
 @import './styles/tailwind.entry.css';
 
@@ -9,3 +11,4 @@
 
 /* Component-specific styles */
 @import './styles/components/company-pill.css';
+@import './styles/components/tabs.css';

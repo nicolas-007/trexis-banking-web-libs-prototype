@@ -1,0 +1,21 @@
+query getTenantUsers($workspaceID: ID!) {
+    getTenantUsers(workspaceID: $workspaceID) {
+        users {
+            externalId
+            externalReference
+            externalWorkflowId
+            externalIDPReference
+            externalTenantId
+            idpStatus
+            status
+            username
+            firstName
+            lastName
+            email
+            emailVerified
+            enabled
+            userType
+            lastInviteSentAt
+        }
+    }
+}

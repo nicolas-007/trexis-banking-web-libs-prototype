@@ -1,0 +1,3 @@
+mutation createTenantUserMessage ($message:MessageInput!) {
+    createTenantUserMessage(message: $message)
+  }

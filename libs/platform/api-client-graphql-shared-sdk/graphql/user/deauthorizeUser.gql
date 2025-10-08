@@ -1,0 +1,3 @@
+mutation deauthorizeUser($externalTenantId: String!, $externalUserId: String!, $workspaceID: ID!) {
+    deauthorizeUser(externalTenantId: $externalTenantId, workspaceID: $workspaceID, externalUserId: $externalUserId)
+}

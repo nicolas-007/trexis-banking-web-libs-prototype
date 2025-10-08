@@ -1,0 +1,27 @@
+query getEntitlementsGroup($externalTenantId: String,$externalEntitlementsGroupId: String!) {
+  getEntitlementsGroup(externalTenantId: $externalTenantId,externalEntitlementsGroupId: $externalEntitlementsGroupId) {
+        id
+        enabled
+        externalParentId
+        localized
+        inherited
+        externalId
+        externalTenantId
+        name
+        itemTypes
+        userTypes
+        segments
+        entitlements {
+            externalId
+            permissions
+            functionDefinition {
+                externalId
+                externalTenantId
+                group
+                value
+                category
+                types
+            }
+        }
+    }
+}

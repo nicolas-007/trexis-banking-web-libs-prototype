@@ -1,0 +1,58 @@
+query getUserLimitSummary($externalTenantId: String!, $externalUserId: String!, $group: String, $value:String){
+  getUserLimitSummary(externalTenantId: $externalTenantId, externalUserId:$externalUserId, group: $group, value: $value) {
+    fullName
+    entityLimits {
+        entityExternalId
+        entityName
+        entityType
+        isPrimary
+        limitUsage{
+            frequency
+            debitAmount
+            creditAmount
+            count
+            usedLimit{
+                debitRemaining
+                creditRemaining
+                countRemaining
+            }
+            remainingLimit{
+                debitRemaining
+                creditRemaining
+                countRemaining
+            }
+            usedLimitByUser{
+                debitRemaining
+                creditRemaining
+                countRemaining
+            }
+        }
+        accountLimits {
+            accountExternalId
+            accountName
+            accountNumber
+            limitUsage{
+                frequency
+                debitAmount
+                creditAmount
+                count
+                usedLimit{
+                    debitRemaining
+                    creditRemaining
+                    countRemaining
+                }
+                remainingLimit{
+                    debitRemaining
+                    creditRemaining
+                    countRemaining
+                }
+                usedLimitByUser{
+                    debitRemaining
+                    creditRemaining
+                    countRemaining
+                }
+            }
+        }
+    }
+  }
+}

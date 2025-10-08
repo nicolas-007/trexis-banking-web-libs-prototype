@@ -1,0 +1,20 @@
+query listNotifications($cursor: String, $startDate: String, $endDate: String, $isRead: Boolean) {
+  listNotifications(cursor: $cursor, startDate: $startDate, endDate: $endDate, isRead: $isRead) {
+      nextCursor
+      totalItems
+      notifications {
+          id
+          title
+          message
+          sentDateTime
+          readDateTime
+          notificationType
+          itemType
+          isRead
+          updated {
+            itemType
+            itemId
+          }
+      }
+  }
+}

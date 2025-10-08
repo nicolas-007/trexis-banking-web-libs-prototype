@@ -1,0 +1,25 @@
+mutation createTenantRuleSet($externalTenantId: String!, $ruleSetRequest: RuleSetPostRequest!){
+  createTenantRuleSet(externalTenantId: $externalTenantId, ruleSetRequest: $ruleSetRequest) {
+        id
+        externalId
+        externalParentId
+        externalTenantId
+        name
+        inherited
+        localized
+        type
+        segment
+        functionDefinition {
+            externalId
+            group
+            value
+            category
+        }
+        limits{
+            frequency
+            debitAmount
+            creditAmount
+            count
+        }
+    }
+}

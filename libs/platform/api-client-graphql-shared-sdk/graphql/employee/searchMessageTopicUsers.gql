@@ -1,0 +1,8 @@
+query searchMessageTopicUsers($nameQuery: String, $messageTopicId: String){
+  searchMessageTopicUsers (nameQuery :$nameQuery, messageTopicId: $messageTopicId){
+    externalId
+    firstname
+    lastname
+    email
+  }
+}

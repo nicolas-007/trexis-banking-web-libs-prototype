@@ -1,0 +1,6 @@
+mutation updateUserStatus($externalTenantId: String!,$externalUserId: String!, $userStatus: UserStatus!) {
+  updateUserStatus(externalTenantId: $externalTenantId, 
+  externalUserId: $externalUserId,
+   userStatus: $userStatus) 
+    
+}

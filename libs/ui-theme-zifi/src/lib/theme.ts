@@ -1,5 +1,7 @@
 import { definePreset } from '@primeng/themes';
 import { BrandThemeConfig, BrandFontFace } from '@trexis/theme-system-config';
+import Lara from '@primeng/themes/lara';
+
 
 // Zifi logo SVG (blue circular mark + text)
 const ZIFI_HEADER_SVG = `
@@ -84,7 +86,7 @@ function dataUrl(svg: string): string {
   return `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}")`;
 }
 
-// Zifi sidebar icons (inline SVG) 
+// Zifi sidebar icons (inline SVG)
 const ZIFI_ACCOUNTS_SVG = `
 <svg xmlns="http://www.w3.org/2000/svg" width="26" height="25" viewBox="0 0 26 25" fill="none">
   <path d="M19.65 6.6H16.8V4.8C16.8 3.80997 15.945 3 14.9 3H11.1C10.055 3 9.2 3.80997 9.2 4.8V6.6H6.35C4.73493 6.6 3.5 7.76994 3.5 9.3V18.3C3.5 19.8301 4.73493 21 6.35 21H19.65C21.2651 21 22.5 19.8301 22.5 18.3V9.3C22.5 7.76994 21.2651 6.6 19.65 6.6ZM11.1 4.8H14.9V6.6H11.1V4.8ZM6.35 8.4H19.65C20.22 8.4 20.6 8.75997 20.6 9.3V11.1H5.4V9.3C5.4 8.75997 5.77997 8.4 6.35 8.4ZM19.65 19.2H6.35C5.77997 19.2 5.4 18.84 5.4 18.3V12.9H7.3V13.8C7.3 14.34 7.67997 14.7 8.25 14.7C8.82003 14.7 9.2 14.34 9.2 13.8V12.9H16.8V13.8C16.8 14.34 17.18 14.7 17.75 14.7C18.32 14.7 18.7 14.34 18.7 13.8V12.9H20.6V18.3C20.6 18.84 20.22 19.2 19.65 19.2Z" fill="var(--icon-color, #6B7280)"/>
@@ -203,12 +205,12 @@ export const zifiCssVars: Record<string, string> = {
   '--ds-logo-mark': dataUrl(ZIFI_HEADER_SVG),
   '--ds-logo-mark-w': '22px',
   '--ds-logo-mark-h': '22px',
-  
+
   // Sidebar navigation icons
   '--ds-icon-accounts': dataUrl(ZIFI_ACCOUNTS_SVG),
   '--ds-icon-move-money': dataUrl(ZIFI_MOVE_MONEY_SVG),
   '--ds-icon-contact': dataUrl(ZIFI_CONTACT_SVG),
-  
+
   // Header action icons (PrimeIcons classes)
   '--ds-icon-mail': 'pi pi-envelope',
   '--ds-icon-notifications': 'pi pi-bell',
@@ -219,10 +221,55 @@ export const zifiCssVars: Record<string, string> = {
   '--ds-card-visual-url': '/assets/zifi/icons/card-visual.png',
   '--ds-signal-icon-url': '/assets/zifi/icons/signal-icon.png',
   '--ds-info-icon-url': '/assets/zifi/icons/info-icon.svg',
+  // Transaction merchant icon (generic fallback)
+  '--ds-merchant-icon-url': '/assets/zifi/icons/merchant-generic.png',
+  // Transaction check/on-hold icon
+  '--ds-transaction-check-icon-url': '/assets/zifi/icons/transaction-check.svg',
+  // Mobile deposits layered icons
+  '--ds-mobile-deposits-subtract-url': '/assets/zifi/icons/mobile-deposits-subtract.svg',
+  '--ds-mobile-deposits-vector-url': '/assets/zifi/icons/mobile-deposits-vector.svg',
+  // UI-SDK search/filter row icons
+  '--ds-ui-filter-icon-url': '/assets/zifi/icons/ui-filter.svg',
+  '--ds-ui-export-icon-url': '/assets/zifi/icons/ui-export.svg',
+  '--ds-ui-verified-icon-url': '/assets/zifi/icons/ui-security-verified.svg',
+  '--ds-ui-shield-icon-url': '/assets/zifi/icons/ui-shield.svg',
+  '--ds-ui-edit-pencil-url': '/assets/zifi/icons/ui-edit-pencil.svg',
+  '--ds-ui-visibility-url': '/assets/zifi/icons/ui-visibility.svg',
+  '--ds-ui-copy-url': '/assets/zifi/icons/ui-copy.svg',
+
+  // Tabbar theming (Zifi)
+  '--ds-tab-active-underline': '#6345DE',
+  '--ds-tab-active-bg': '#6345DE1A',
+
+  // PrimeNG Tabs token mapping (theme-wide)
+  '--p-tabs-active-bar-background': 'var(--ds-tab-active-underline)',
+  '--p-tabs-tab-active-background': 'var(--ds-tab-active-bg)',
+  '--p-tabs-tablist-border-color': 'var(--ds-gray-200)',
+  '--p-tabs-tab-color': 'var(--ds-text-primary)',
+  '--p-tabs-tab-active-color': 'var(--ds-text-primary)',
+  '--p-tabs-active-bar-height': '4px',
+  // Optional extras for tighter control
+  '--p-tabs-tablist-background': 'transparent',
+  '--p-tabs-tab-background': 'transparent',
+  '--p-tabs-tab-hover-background': 'var(--ds-gray-50)',
+  '--p-tabs-tab-padding': '.875rem 1rem',
+  '--p-tabs-tab-border-radius': '0',
+
+
+
+  // Greeting component assets
+  '--ds-greeting-chart-url': '/assets/zifi/icons/greeting-chart.png',
+
+  // Card rail color
+  '--ds-card-rail-color': '#6345DE',
+  
+  // PrimeNG ToggleSwitch tokens
+  '--p-toggleswitch-checked-background': 'var(--ds-tab-active-underline)',
+  '--p-toggleswitch-background': 'var(--ds-gray-300)'
 };
 
 // Use the base preset by name so no '@primeng/themes/lara/*' sub-imports are emitted
-export const zifiPreset = definePreset({ preset: 'lara' }, {
+export const zifiPreset = definePreset(Lara, {
   semantic: {
     primary: {
       50:'var(--ds-brand-50)',100:'var(--ds-brand-100)',200:'var(--ds-brand-200)',
@@ -261,8 +308,14 @@ export const zifiPreset = definePreset({ preset: 'lara' }, {
       color:'var(--ds-cta-text)', borderColor:'var(--ds-cta-border)'
     },
     inputtext: {
-      root:{ background:'var(--ds-gray-50)', borderColor:'var(--ds-gray-200)', borderRadius:'{border.radius.lg}', color:'var(--ds-text-primary)', fontSize:'0.875rem', paddingX:'0.75rem', paddingY:'0.875rem' },
+      root:{ background:'var(--ds-bg-secondary)', borderColor:'var(--ds-gray-200)', borderRadius:'{border.radius.lg}', color:'var(--ds-text-primary)', fontSize:'0.875rem', paddingX:'0.75rem', paddingY:'0.875rem' },
       hover:{ borderColor:'var(--ds-gray-300)' },
+      focus:{ borderColor:'{primary.color}', boxShadow:'var(--ds-focus-ring-shadow)' },
+      invalid:{ borderColor:'var(--ds-error-600)' }
+    },
+    select: {
+      root:{ background:'var(--ds-bg-secondary)', borderColor:'#A2A2A2', borderRadius:'{border.radius.lg}', color:'var(--ds-text-primary)', fontSize:'0.875rem', paddingX:'0.75rem', paddingY:'0.625rem', borderWidth: '1px' },
+      hover:{ borderColor:'#7C7C7C', borderWidth: '2px' },
       focus:{ borderColor:'{primary.color}', boxShadow:'var(--ds-focus-ring-shadow)' },
       invalid:{ borderColor:'var(--ds-error-600)' }
     },
@@ -312,6 +365,36 @@ export const zifiPreset = definePreset({ preset: 'lara' }, {
           opacity: '1'
         }
       }
+    },
+    tabs: {
+      tablist: {
+        borderColor: 'var(--ds-gray-200)',
+        background: 'transparent',
+        display: 'flex',
+        width: '100%'
+      },
+      tab: {
+        background: 'transparent',
+        hover: { background: 'var(--ds-gray-50)' },
+        padding: '.875rem 1rem',
+        borderRadius: '0',
+        color: 'var(--ds-text-primary)',
+        active: {
+          background: 'var(--ds-tab-active-bg)',
+          color: 'var(--ds-text-primary)'
+        },
+        flex: '1 1 0',
+        width: '100%',
+        display: 'flex'
+      },
+      activeBar: {
+        height: '4px',
+        background: 'var(--ds-tab-active-underline)'
+      }
+    },
+    toggleswitch: {
+      background: 'var(--ds-gray-300)',
+      checked: { background: 'var(--ds-tab-active-underline)' }
     }
   }
 });

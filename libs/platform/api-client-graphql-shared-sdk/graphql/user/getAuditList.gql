@@ -1,0 +1,19 @@
+query listAuditMessages ( $cursor: String, $permission: String, $startDate: String, $endDate: String){
+  listAuditMessages( cursor: $cursor, permission: $permission, startDate: $startDate, endDate: $endDate) {
+      nextCursor
+      messages {
+        id
+        description
+        permission
+        messageCategory
+        messageStatus
+        messageType
+        createdDate
+        userAgent
+        sessionState
+        showInFeed
+        metaData
+      }
+      totalItems
+  }
+}

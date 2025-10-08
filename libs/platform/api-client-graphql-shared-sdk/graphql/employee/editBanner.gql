@@ -1,0 +1,3 @@
+mutation editBanner( $bannerId: String!, $bannerRequest: BannerRequest!) {
+  editBanner( bannerId: $bannerId, bannerRequest: $bannerRequest)
+}

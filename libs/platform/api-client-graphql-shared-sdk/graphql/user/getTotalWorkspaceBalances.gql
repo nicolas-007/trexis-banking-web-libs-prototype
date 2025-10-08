@@ -1,0 +1,15 @@
+query getTotalWorkspaceBalances($userId: String) {
+    getTotalWorkspaceBalances(userId: $userId) {
+        workspaces {
+            id
+            name
+            shortTitle
+            workspaceType
+            totalBalance{
+                availableBalance
+                count
+                asOfDateTime
+            }
+        }
+    }
+}

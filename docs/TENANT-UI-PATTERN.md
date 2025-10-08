@@ -29,10 +29,10 @@ Local ui-alias.ts (file replaced per tenant)
     ↓ switches between
 ┌─────────────────────┬─────────────────────┐
 │ treXis UI (default) │ Zifi UI (tenant)    │
-│ @trexis/ui-*        │ @zifi/ui-*          │
+│ @treXis/ui-*        │ @zifi/ui-*          │
 └─────────────────────┴─────────────────────┘
     ↓ both consume the same
-@trexis/business-accounts-transactions-sdk
+@treXis/business-accounts-transactions-sdk
     ↓ which depends on
 Platform SDKs (shared across all tenants)
 ```
@@ -71,7 +71,7 @@ The remote application uses local alias files that point to different UI librari
 **Default (treXis):**
 ```typescript
 // apps/accounts-transactions/src/ui-alias.ts
-export { AccountsTransactionsWidgetComponent } from '@trexis/ui-accounts-transactions';
+export { AccountsTransactionsWidgetComponent } from '@treXis/ui-accounts-transactions';
 export const UI_BRAND = 'TREXIS';
 ```
 
@@ -93,7 +93,7 @@ import { CommonModule, NgComponentOutlet } from '@angular/common';
 import { AccountsTransactionsWidgetComponent, UI_BRAND } from '../../ui-alias';
 
 @Component({
-  selector: 'trexis-remote-entry',
+  selector: 'treXis-remote-entry',
   standalone: true,
   imports: [CommonModule, NgComponentOutlet],
   template: `
@@ -187,7 +187,7 @@ import {
   AccountsTransactionsApi,
   provideAccountsTransactionsSdk,
   Account
-} from '@trexis/business-accounts-transactions-sdk';
+} from '@treXis/business-accounts-transactions-sdk';
 
 @Component({
   selector: 'zifi-accounts-transactions-widget',
@@ -218,7 +218,7 @@ import {
           </li>
         </ul>
         <small style="color: #64748b; margin-top: 12px; display: block;">
-          Zifi UI → @trexis/business-accounts-transactions-sdk
+          Zifi UI → @treXis/business-accounts-transactions-sdk
         </small>
       </div>
     </div>
@@ -238,7 +238,7 @@ export class ZifiAccountsTransactionsWidgetComponent implements OnInit {
 ```typescript
 // libs/tenants/zifi/ui-accounts-transactions/src/public-api.ts
 export { ZifiAccountsTransactionsWidgetComponent as AccountsTransactionsWidgetComponent } from './lib/zifi-accounts-transactions-widget.component';
-export { provideAccountsTransactionsSdk } from '@trexis/business-accounts-transactions-sdk';
+export { provideAccountsTransactionsSdk } from '@treXis/business-accounts-transactions-sdk';
 export const UI_BRAND = 'ZIFI';
 ```
 

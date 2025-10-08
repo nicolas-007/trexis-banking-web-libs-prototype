@@ -1,0 +1,15 @@
+query getActiveBanners {
+  getActiveBanners {
+    id
+    name
+    title
+    channel
+    bodyText
+    ctaText
+    ctaUrl
+    startDateTime
+    endDateTime
+    insertedAt
+    updatedAt
+  }
+}

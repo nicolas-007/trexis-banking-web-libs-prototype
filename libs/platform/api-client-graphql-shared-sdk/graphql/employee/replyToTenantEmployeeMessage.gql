@@ -1,0 +1,3 @@
+mutation replyToTenantEmployeeMessage($threadId: ID!, $message: MessageInput!) {
+  replyToTenantEmployeeMessage(threadId: $threadId, message: $message)
+}

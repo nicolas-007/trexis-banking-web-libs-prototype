@@ -1,0 +1,42 @@
+query listAccountTransactions (
+  $cursor: String, 
+  $accountID: ID!,
+  $fieldTotalItems: Boolean = false,
+  $fieldNextCursor: Boolean = false,
+  $fieldId: Boolean = false,
+  $fieldAccountId: Boolean = false,
+  $fieldStatus: Boolean = false,
+  $fieldDescription: Boolean = false,
+  $fieldExecutedAmount: Boolean = false,
+  $fieldRunningBalance: Boolean = false,
+  $fieldExecutedCurrencyCode: Boolean = false,
+  $fieldDirection: Boolean = false,
+  $fieldType: Boolean = false,
+  $fieldIconReference: Boolean = false,
+  $fieldCreatedDate: Boolean = false,
+  $fieldPostedDate: Boolean = false,
+  $fieldExecutedDate: Boolean = false,
+  $fieldMemo: Boolean = false,
+  $fieldMainCategory: Boolean = false) {
+  listAccountTransactions(accountID: $accountID, cursor: $cursor) {
+    totalItems @include(if: $fieldTotalItems)
+    nextCursor @include(if: $fieldNextCursor)
+    transactions {
+      id @include(if: $fieldId)
+      accountId @include(if: $fieldAccountId)
+      status @include(if: $fieldStatus)
+      description @include(if: $fieldDescription)
+      executedAmount @include(if: $fieldExecutedAmount)
+      runningBalance @include(if: $fieldRunningBalance)
+      executedCurrencyCode @include(if: $fieldExecutedCurrencyCode)
+      direction @include(if: $fieldDirection)
+      type @include(if: $fieldType)
+      iconReference @include(if: $fieldIconReference)
+      createdDate @include(if: $fieldCreatedDate)
+      postedDate @include(if: $fieldPostedDate)
+      executedDate @include(if: $fieldExecutedDate)
+      memo @include(if: $fieldMemo)
+      mainCategory @include(if: $fieldMainCategory)
+    }
+  }
+}

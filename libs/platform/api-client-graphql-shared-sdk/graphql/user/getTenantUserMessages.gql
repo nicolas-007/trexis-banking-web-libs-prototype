@@ -1,0 +1,72 @@
+query getTenantUserMessages ($cursor: String, $limit: Int){
+  getTenantUserMessages (cursor: $cursor, limit: $limit){
+    totalItems
+    nextCursor
+    threads {
+        id
+        topic
+        updatedAt
+        assignedToExternalUserId
+        assignedToFirstName
+        assignedToLastName
+        userExternalId
+        userFirstName
+        userLastName
+        status
+        messages {
+          id
+          sentAt
+          read
+          draft
+          body
+          senderExternalUserId
+          receiverExternalUserId
+          senderFirstName
+          senderLastName
+          receiverFirstName
+          receiverLastName
+        }
+    }
+  }
+}
+
+query getTenantUserThreadDetails ($threadId: String!){
+  getTenantUserThreadDetails(threadId: $threadId) {
+      id
+      status
+      topic
+      updatedAt
+      userExternalId
+      userFirstName
+      userLastName
+      assignedToExternalUserId
+      assignedToFirstName
+      assignedToLastName
+      messages {
+          id
+          body
+          sentAt
+          draft
+          read
+          senderExternalUserId
+          receiverExternalUserId
+          senderFirstName
+          senderLastName
+          receiverFirstName
+          receiverLastName
+      }
+  }
+}
+
+
+query getUnreadMessageCount ($cursor: String, $limit: Int){
+  getTenantUserMessages (cursor: $cursor, limit: $limit){
+    threads {
+        messages {
+            read
+            senderExternalUserId
+            draft
+        }
+    }
+  }
+}

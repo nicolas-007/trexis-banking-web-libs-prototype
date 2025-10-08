@@ -16,7 +16,7 @@ Platform SDKs provide foundational services like authentication, data models, st
 
 ```bash
 npx nx g @nx/angular:library libs/platform/new-platform-sdk \
-  --publishable --importPath=@trexis/platform-new-sdk \
+  --publishable --importPath=@treXis/platform-new-sdk \
   --standalone=true --unitTestRunner=jest --linter=eslint
 ```
 
@@ -127,7 +127,7 @@ Business SDKs implement domain logic and consume Platform SDKs.
 
 ```bash
 npx nx g @nx/angular:library libs/business/new-business-sdk \
-  --publishable --importPath=@trexis/business-new-sdk \
+  --publishable --importPath=@treXis/business-new-sdk \
   --standalone=true --unitTestRunner=jest --linter=eslint
 ```
 
@@ -141,7 +141,7 @@ import {
   NEW_PLATFORM_SERVICE, 
   NewPlatformService,
   provideNewPlatformSdk 
-} from '@trexis/platform-new-sdk';
+} from '@treXis/platform-new-sdk';
 // Import other platform dependencies as needed
 
 // Define domain models
@@ -270,7 +270,7 @@ UI Libraries are Angular components that consume Business SDKs.
 
 ```bash
 npx nx g @nx/angular:library libs/ui/new-ui \
-  --publishable --importPath=@trexis/ui-new-component \
+  --publishable --importPath=@treXis/ui-new-component \
   --standalone=true --unitTestRunner=jest --linter=eslint
 ```
 
@@ -285,10 +285,10 @@ import {
   NewBusinessApi, 
   BusinessEntity,
   provideNewBusinessSdk 
-} from '@trexis/business-new-sdk';
+} from '@treXis/business-new-sdk';
 
 @Component({
-  selector: 'trexis-new-widget',
+  selector: 'treXis-new-widget',
   standalone: true,
   imports: [CommonModule],
   providers: [
@@ -342,7 +342,7 @@ import {
       </div>
 
       <footer class="widget-footer">
-        <small>UI → @trexis/business-new-sdk</small>
+        <small>UI → @treXis/business-new-sdk</small>
       </footer>
     </div>
   `,
@@ -593,14 +593,14 @@ In your remote's entry component:
 ```typescript
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { NewWidgetComponent } from '@trexis/ui-new-component';
+import { NewWidgetComponent } from '@treXis/ui-new-component';
 
 @Component({
-  selector: 'trexis-remote-entry',
+  selector: 'treXis-remote-entry',
   standalone: true,
   imports: [CommonModule, NewWidgetComponent],
   template: `
-    <trexis-new-widget 
+    <treXis-new-widget 
       title="Custom Title"
     />
   `

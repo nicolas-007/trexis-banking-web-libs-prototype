@@ -1,0 +1,28 @@
+query getTenantEnrollmentEntitlementsGroups($externalTenantId: String!, $itemType: ItemType) {
+    getTenantEnrollmentEntitlementsGroups(externalTenantId: $externalTenantId, itemType: $itemType) {
+        totalItems
+        nextCursor
+        status
+        entitlementsGroups {
+            externalParentId
+            localized
+            inherited
+            externalId
+            externalTenantId
+            name
+            itemTypes
+            entitlements {
+                externalId
+                permissions
+                functionDefinition {
+                    externalId
+                    externalTenantId
+                    group
+                    value
+                    category
+                    types
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,64 @@
+query getTenantUserProfileEmployee($externalUserId: String, $masked : Boolean){
+  getTenantUserProfileEmployee(externalUserId: $externalUserId, masked: $masked) {
+      
+      username
+      fullName
+      firstName
+      lastName
+      email
+      segments
+      dateOfBirth
+      status
+      idpStatus
+      lastLogin
+      externalId
+      userType
+      taxInformation{
+        taxId
+        type
+      }
+      addresses {
+            type 
+            name
+            line1
+            line2
+            line3
+            city
+            state
+            postalCode
+            country
+            primary
+      }
+      contactPoints {
+          id
+            type
+            name
+            prefix
+            value
+            suffix
+            primary
+            mfaEnabled
+      }
+          
+      entities {
+          externalId
+          name 
+        
+      }
+  }
+}
+
+query getTenantAdminProfileEmployee($externalUserId: String, $masked : Boolean){
+  getTenantUserProfileEmployee(externalUserId: $externalUserId, masked: $masked) {
+      username
+      fullName
+      firstName
+      lastName
+      email
+      segments
+      idpStatus
+      lastLogin
+      externalId
+      userType
+  }
+}

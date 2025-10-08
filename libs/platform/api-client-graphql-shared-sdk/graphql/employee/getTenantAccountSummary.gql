@@ -1,0 +1,59 @@
+query getTenantAccountSummary($externalTenantId: String!, $externalAccountId: String!, $masked: Boolean) {
+    getTenantAccountSummary(externalTenantId: $externalTenantId, externalAccountId: $externalAccountId, masked: $masked) {
+        account {
+            id
+            type
+            number
+            name
+            routingnumbers {
+                type
+                number
+            }
+            balances {
+                availableBalance
+                currentBalance
+            }
+            dateOpened
+            dateClosed
+            status
+            creditInterest {
+                rate
+                termsUnit
+                terms
+                perDiem
+                frequency
+                interestRateType
+            }
+            creditInformation {
+                interestPaidYTD
+                interestEarnedCM
+            }
+        }
+        entityProfiles {
+            status
+            totalItems
+            identities {
+                externalId
+                fullname
+                firstname
+                lastname
+                lastLogin
+                status
+                preferences {
+                    name
+                    value
+                }
+            }
+        }
+
+        entities {
+            status
+            totalItems
+            entities {
+                id
+                name
+                type
+            }
+        }
+    }
+}

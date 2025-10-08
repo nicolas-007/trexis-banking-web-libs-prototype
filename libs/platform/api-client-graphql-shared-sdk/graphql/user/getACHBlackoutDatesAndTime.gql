@@ -1,0 +1,9 @@
+query getACHBlackoutDatesAndTime($includeHistorical: Boolean!) {
+  getACHBlackoutDatesAndTime(includeHistorical: $includeHistorical) {
+    achCutOffTime {
+      timezone
+      disabledFromTime
+    }
+    disabledDates
+  }
+}

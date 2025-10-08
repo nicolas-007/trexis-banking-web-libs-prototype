@@ -1,0 +1,102 @@
+query listAccounts(
+  $workspaceID: ID!,
+  $fieldId: Boolean = false,
+  $fieldTitle: Boolean = true,
+  $fieldName: Boolean = false,
+  $fieldType: Boolean = false,
+  $fieldNumber: Boolean = false,
+  $fieldDateOpened: Boolean = false,
+  $fieldDateClosed: Boolean = false,
+  $fieldSource: Boolean = false,
+  $fieldStatus: Boolean = false,
+  $fieldInterestPaidYTD: Boolean = false,
+  $fieldInterestEarnedCM: Boolean = false,
+  $fieldAvailableBalance: Boolean = false,
+  $fieldCurrentBalance: Boolean = false,
+  $fieldCashBalance: Boolean = false,
+  $fieldMinimumBalance: Boolean = false,
+  $fieldOutstandingBalance: Boolean = false,
+  $fieldPrincipalBalance: Boolean = false,
+  $fieldAccruedInterest: Boolean = false,
+  $fieldInvestmentBalance: Boolean = false,
+  $fieldPayOffAmount: Boolean = false,
+  $fieldLedgerBalance: Boolean = false,
+  $fieldOriginalPrincipal: Boolean = false,
+  $fieldProductId: Boolean = false,
+  $fieldProductNumber: Boolean = false,
+  $fieldProductType: Boolean = false,
+  $fieldProductTypeName: Boolean = false,
+  $fieldProductSubType: Boolean = false,
+  $fieldProductSubTypeName: Boolean = false,
+  $fieldCreditInterestRate: Boolean = false,
+  $fieldCreditInterestTermsUnit: Boolean = false,
+  $fieldCreditInterestTerms: Boolean = false,
+  $fieldCreditInterestPerDiem: Boolean = false,
+  $fieldCreditInterestFrequency: Boolean = false,
+  $fieldCreditInterestInterestRateType: Boolean = false,
+  $fieldLoanInterestRate: Boolean = false,
+  $fieldLoanInterestTermsUnit: Boolean = false,
+  $fieldLoanInterestTerms: Boolean = false,
+  $fieldLoanInterestPerDiem: Boolean = false,
+  $fieldLoanInterestFrequency: Boolean = false,
+  $fieldLoanInterestInterestRateType: Boolean = false,
+  $fieldRoutingNumber: Boolean = false,
+  $fieldRoutingType: Boolean = false
+) {
+  listAccounts(workspaceID: $workspaceID) {
+    id @include(if: $fieldId)
+    title @include(if: $fieldTitle)
+    name @include(if: $fieldName)
+    type @include(if: $fieldType)
+    number @include(if: $fieldNumber)
+    dateOpened @include(if: $fieldDateOpened)
+    dateClosed @include(if: $fieldDateClosed)
+    source @include(if: $fieldSource)
+    status @include(if: $fieldStatus)
+    creditInformation {
+      interestPaidYTD @include(if: $fieldInterestPaidYTD)
+      interestEarnedCM @include(if: $fieldInterestEarnedCM)
+    }
+    balances {
+      availableBalance @include(if: $fieldAvailableBalance)
+      currentBalance @include(if: $fieldCurrentBalance)
+      cashBalance @include(if: $fieldCashBalance)
+      minimumBalance @include(if: $fieldMinimumBalance)
+      outstandingBalance @include(if: $fieldOutstandingBalance)
+      principalBalance @include(if: $fieldPrincipalBalance)
+      accruedInterest @include(if: $fieldAccruedInterest)
+      investmentBalance @include(if: $fieldInvestmentBalance)
+      payOffAmount @include(if: $fieldPayOffAmount)
+      ledgerBalance @include(if: $fieldLedgerBalance)
+      originalPrincipal @include(if: $fieldOriginalPrincipal)
+    }
+    product {
+      id @include(if: $fieldProductId)
+      number @include(if: $fieldProductNumber)
+      type @include(if: $fieldProductType)
+      typeName @include(if: $fieldProductTypeName)
+      subType @include(if: $fieldProductSubType)
+      subTypeName @include(if: $fieldProductSubTypeName)
+    }
+    creditInterest {
+      rate @include(if: $fieldCreditInterestRate)
+      termsUnit @include(if: $fieldCreditInterestTermsUnit)
+      terms @include(if: $fieldCreditInterestTerms)
+      perDiem @include(if: $fieldCreditInterestPerDiem)
+      frequency @include(if: $fieldCreditInterestFrequency)
+      interestRateType @include(if: $fieldCreditInterestInterestRateType)
+    }
+    loanInterest {
+      rate @include(if: $fieldLoanInterestRate)
+      termsUnit @include(if: $fieldLoanInterestTermsUnit)
+      terms @include(if: $fieldLoanInterestTerms)
+      perDiem @include(if: $fieldLoanInterestPerDiem)
+      frequency @include(if: $fieldLoanInterestFrequency)
+      interestRateType @include(if: $fieldLoanInterestInterestRateType)
+    }
+    routingnumbers {
+      number @include(if: $fieldRoutingNumber)
+      type @include(if: $fieldRoutingType)
+    }
+  }
+}

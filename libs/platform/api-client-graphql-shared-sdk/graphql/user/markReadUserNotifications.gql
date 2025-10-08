@@ -1,0 +1,3 @@
+mutation markReadUserNotifications($notificationIdList: [String!]) {
+  markReadUserNotifications(notificationIdList: $notificationIdList)
+}

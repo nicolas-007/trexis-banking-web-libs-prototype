@@ -1,0 +1,7 @@
+
+mutation updateUserEntitlementsGroups($externalUserId: String!, $userEntitlementsGroups: EntitlementsGroupsUpdate!){
+  updateUserEntitlementsGroups(
+    externalUserId: $externalUserId,
+        userEntitlementsGroups: $userEntitlementsGroups
+    )
+}

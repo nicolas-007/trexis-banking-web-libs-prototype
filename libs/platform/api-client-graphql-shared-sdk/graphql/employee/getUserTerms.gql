@@ -1,0 +1,19 @@
+query getUserTerms($externalUserId: String!) {
+  getUserTerms(
+    externalUserId: $externalUserId
+  ) {
+    userTerms {
+      term {
+        id
+        externalId
+        version
+        title
+        body
+        createdDate
+        updatedAt
+      }
+      isAccepted
+      acceptedDate
+    }
+  }
+}

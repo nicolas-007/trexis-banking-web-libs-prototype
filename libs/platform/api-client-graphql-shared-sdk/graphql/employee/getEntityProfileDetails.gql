@@ -1,0 +1,40 @@
+query getEntityProfileDetails($tenantId: String!, $externalEntityProfileId: String!, $masked: Boolean) {
+    getEntityProfileDetails(tenantId: $tenantId, externalEntityProfileId: $externalEntityProfileId, masked: $masked) {
+        entityProfile {
+            type
+            id
+            fullname
+            firstname
+            lastname
+            addresses {
+                type
+                line1
+                line2
+                city
+                state
+                postalCode
+                country
+                primary
+            }
+            contactPoints {
+                id
+                type
+                name
+                value
+                primary
+            }
+            taxInformation {
+                type
+                taxId
+            }
+        }
+        entities {
+            entities{
+                id
+                name
+            }
+        }
+            
+        }
+    
+  }

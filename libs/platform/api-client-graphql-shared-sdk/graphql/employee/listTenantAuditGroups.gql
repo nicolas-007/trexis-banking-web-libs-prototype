@@ -1,0 +1,34 @@
+query listTenantAuditGroups($externalTenantId: String!, $externalUserId: String!, $permissions: [PermissionEnum]!, $startDateTime: String!, $endDateTime: String!, $cursor: String!) {
+    listTenantAuditGroups(externalTenantId: $externalTenantId, externalUserId: $externalUserId, permissions: $permissions, startDateTime: $startDateTime, endDateTime: $endDateTime, cursor: $cursor) {
+        nextCursor
+        auditGroups {
+            externalUserId
+            correlationId
+            messageKey
+            permission
+            messageStatus
+            createdDate
+            metadata {
+                key
+                value
+            }
+            auditMessages {
+                id
+                description
+                permission
+                messageCategory
+                messageStatus
+                messageType
+                createdDate
+                userAgent
+                sessionState
+                showInFeed
+                metaData
+            }
+            username
+            firstName
+            lastName
+            userAgent
+        }
+    }
+}

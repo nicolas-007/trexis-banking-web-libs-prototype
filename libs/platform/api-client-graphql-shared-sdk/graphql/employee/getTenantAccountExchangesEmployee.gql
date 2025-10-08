@@ -1,0 +1,25 @@
+query getTenantAccountExchangesEmployee($accountId: ID!, $externalTenantId: String, $cursor: String, $limit: Int) {
+  getTenantAccountExchangesEmployee(
+    accountId: $accountId,
+    externalTenantId: $externalTenantId,
+    cursor: $cursor,
+    limit: $limit
+  ) {
+    nextCursor
+    totalItems
+    exchanges {
+      id
+      type
+      amount
+      executionDate
+      debtor {
+        id
+        number
+      }
+      creditor {
+        id
+        number
+      }
+    }
+  }
+}

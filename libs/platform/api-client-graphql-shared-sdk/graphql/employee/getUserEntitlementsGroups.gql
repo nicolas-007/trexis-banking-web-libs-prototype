@@ -1,0 +1,7 @@
+query getUserEntitlementsGroups($externalUserId: String!) {
+  getUserEntitlementsGroups(externalUserId: $externalUserId) {
+    externalId
+    assigned
+    name
+  }
+}

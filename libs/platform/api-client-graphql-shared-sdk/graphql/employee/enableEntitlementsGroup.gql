@@ -1,0 +1,3 @@
+mutation enableEntitlementsGroup ($entitlementsGroupId: String!) {
+  enableEntitlementsGroup(entitlementsGroupId: $entitlementsGroupId)
+}

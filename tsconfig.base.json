@@ -16,20 +16,35 @@
     "baseUrl": ".",
     "typeRoots": ["./node_modules/@types", "./tools/types"],
     "paths": {
+      "@trexis-web-app-sdk/domain": [
+        "libs/domain/accounts-transactions-models/src/index.ts"
+      ],
       "@trexis/business-accounts-transactions-sdk": [
         "libs/business/accounts-transactions-sdk/src/index.ts"
       ],
-      "@trexis/ui-sdk": ["libs/ui/ui-sdk/src/index.ts"],
-
-      // Atomic design paths
-      "@trexis/ui-sdk/atoms/*": ["libs/ui/ui-sdk/src/atoms/*"],
-      "@trexis/ui-sdk/molecules/*": ["libs/ui/ui-sdk/src/molecules/*"],
-      "@trexis/ui-sdk/organisms/*": ["libs/ui/ui-sdk/src/organisms/*"],
+      "@trexis/business-notifications-sdk": [
+        "libs/business/notifications-sdk/src/index.ts"
+      ],
+      "@trexis/business-workspace-sdk": [
+        "libs/business/workspace-sdk/src/index.ts"
+      ],
+      "@trexis/domain-accounts-transactions-models": [
+        "libs/domain/accounts-transactions-models/src/index.ts"
+      ],
+      "@trexis/domain-entitlements-contracts": [
+        "libs/domain/entitlements-contracts/src/index.ts"
+      ],
+      "@trexis/domain-workspace-sdk": [
+        "libs/domain/workspace-models/src/index.ts"
+      ],
       "@trexis/platform-api-client-graphql-shared-sdk": [
         "libs/platform/api-client-graphql-shared-sdk/src/index.ts"
       ],
       "@trexis/platform-data-model-shared-sdk": [
         "libs/platform/data-model-shared-sdk/src/index.ts"
+      ],
+      "@trexis/platform-foundation-sdk": [
+        "libs/platform/foundation-sdk/src/index.ts"
       ],
       "@trexis/platform-identity-shared-sdk": [
         "libs/platform/identity-shared-sdk/src/index.ts"
@@ -37,16 +52,24 @@
       "@trexis/platform-state-shared-sdk": [
         "libs/platform/state-shared-sdk/src/index.ts"
       ],
+      "@trexis/tenants-zifi-accounts-transactions-ui": [
+        "libs/tenants/zifi/ui-accounts-transactions/src/index.ts"
+      ],
       "@trexis/theme-system-config": [
         "libs/ui/theme-system-config/src/index.ts"
       ],
-      "@trexis/business-accounts-transactions-ui": [
-        "libs/business/accounts-transactions-ui/src/index.ts"
+      "@trexis/ui-features-workspaces-ui": [
+        "libs/ui/features/workspaces-ui/src/index.ts"
       ],
+      "@trexis/ui-sdk": ["libs/ui/ui-sdk/src/index.ts"],
+      "@trexis/ui-sdk-atoms/*": ["libs/ui/ui-sdk/src/atoms/*"],
+      "@trexis/ui-sdk-features/*": ["libs/ui/ui-sdk/src/features/*"],
+      "@trexis/ui-sdk-molecules/*": ["libs/ui/ui-sdk/src/molecules/*"],
+      "@trexis/ui-sdk-organisms/*": ["libs/ui/ui-sdk/src/organisms/*"],
       "@trexis/ui-theme-trexis": ["libs/ui-theme-trexis/src/index.ts"],
       "@trexis/ui-theme-zifi": ["libs/ui-theme-zifi/src/index.ts"],
-      "@trexis/tenants-zifi-accounts-transactions-ui": [
-        "libs/tenants/zifi/ui-accounts-transactions/src/index.ts"
+      "@trexis/ui-features-accounts-transactions-ui": [
+        "libs/ui/features/accounts-transactions-ui/src/index.ts"
       ]
     }
   },

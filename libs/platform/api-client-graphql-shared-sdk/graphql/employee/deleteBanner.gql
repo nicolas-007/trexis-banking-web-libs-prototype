@@ -1,0 +1,3 @@
+mutation deleteBanner ($bannerId: String!) {
+  deleteBanner(bannerId: $bannerId)
+}

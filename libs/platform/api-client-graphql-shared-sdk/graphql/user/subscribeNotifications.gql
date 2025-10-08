@@ -1,0 +1,17 @@
+subscription UserNotifications {
+    userNotifications {
+        id
+        title
+        message
+        sentDateTime
+        readDateTime
+        notificationType
+        itemType
+        referenceItemId
+        isRead
+        updated {
+            itemType
+            itemId
+        }
+    }
+}

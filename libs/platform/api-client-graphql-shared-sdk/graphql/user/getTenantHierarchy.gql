@@ -1,0 +1,21 @@
+query getTenantHierarchy {
+  getTenantHierarchy     {
+     id
+     externalId
+     displayName
+     children {
+         parentId
+         id
+         externalParentId
+         externalId
+         displayName
+         children {
+            parentId
+            id
+            externalParentId
+            externalId
+            displayName
+         }
+     }
+  }
+}

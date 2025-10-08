@@ -1,0 +1,8 @@
+mutation createTenantUserActionConfiguration ($actionTypeId:String, $target:String, $amount:String, $notifications:[String]) {
+    createTenantUserActionConfiguration(userActionRequest: {
+        actionTypeId: $actionTypeId, 
+        target: $target, 
+        input: $amount, 
+        notifications: $notifications
+    })
+  }

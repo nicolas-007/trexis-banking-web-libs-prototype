@@ -1,0 +1,18 @@
+query getAccountTransaction ($accountID: ID!, $transactionID: ID!) {
+  getAccountTransaction(accountID: $accountID, transactionID: $transactionID) {
+      id
+      accountId
+      status
+      description
+      executedAmount
+      runningBalance
+      executedCurrencyCode
+      direction
+      iconReference
+      createdDate
+      postedDate
+      executedDate
+      memo
+      mainCategory
+    }
+}

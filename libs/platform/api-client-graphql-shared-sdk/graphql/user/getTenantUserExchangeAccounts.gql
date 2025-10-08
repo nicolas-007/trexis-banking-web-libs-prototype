@@ -1,0 +1,47 @@
+query getTenantUserExchangeAccounts($accountID: ID, $workspaceID: ID!, $directionFilter: String!) {
+  getTenantUserExchangeAccounts(
+    accountID: $accountID, 
+    workspaceID: $workspaceID, 
+    directionFilter: $directionFilter) {
+     direction,
+     accounts {
+        id
+        name
+        number
+        title
+        balances {
+            availableBalance # Optional
+            currentBalance # Optional
+            cashBalance # Optional
+            minimumBalance # Optional
+            outstandingBalance # Optional
+            principalBalance # Optional
+            accruedInterest # Optional
+            investmentBalance # Optional
+            payOffAmount # Optional
+            ledgerBalance # Optional
+            originalPrincipal # Optional
+        }
+        product {
+            id
+            number
+            type
+            typeName
+            subType
+            subTypeName # Optional
+        }
+        currencyCode
+        balances {
+            availableBalance
+        }
+        routingNumbers {
+            type
+            number
+        }
+        location
+        readOnly
+        externalAccountCategory 
+        externalAccountType
+     }
+  }
+}

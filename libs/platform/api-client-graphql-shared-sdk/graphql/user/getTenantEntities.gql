@@ -1,0 +1,12 @@
+query getTenantEntities ($externalTenantId: String!){
+  getTenantEntities(externalTenantId: $externalTenantId) {
+    status
+    totalItems
+    entities {
+        externalId
+        externalTenantId
+        type
+        subtype
+    }
+  }
+}

@@ -1,0 +1,10 @@
+query getTenantUserProfileTaxId($externalUserId: String, $masked : Boolean){
+  getTenantUserProfileEmployee(externalUserId: $externalUserId, masked: $masked) {
+      status
+      idpStatus
+      taxInformation{
+        taxId
+        type
+      }
+  }
+}

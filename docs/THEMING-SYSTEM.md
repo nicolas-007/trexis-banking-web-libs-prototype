@@ -9,19 +9,19 @@ This document explains the complete theming system, theme-driven UI SDK, and bra
 │                    Complete Theme System                        │
 ├─────────────────────────────────────────────────────────────────┤
 │  Host App (small-business-banking)                             │
-│  ├── provideBrandTheme(trexisTheme)                            │
+│  ├── provideBrandTheme(treXisTheme)                            │
 │  │   ├── CSS Variables      # --ds-brand-500, --ds-logo-header │
 │  │   ├── PrimeNG Preset     # Component theming               │
 │  │   ├── Font Injection     # Self-hosted Montserrat          │
 │  │   └── Logo Variables     # Data-URI SVGs                   │
-  │  ├── <treXis-ui-sdk-styles />  # Global CSS + PrimeIcons│
+│  ├── <treXis-ui-sdk-styles />  # Global CSS + PrimeIcons│
 │  └── Shell (loads themed MFEs)                                │
 │                                                                 │
 │  ┌─────────────────┐ ┌─────────────────┐ ┌─────────────────┐   │
 │  │   ui-header     │ │   ui-sidebar    │ │ accounts-trans  │   │
 │  │   (MFE)         │ │   (MFE)         │ │ actions (MFE)   │   │
 │  │                 │ │                 │ │                 │   │
-  │  │ <treXis-brand-  │ │ Uses tiered UI SDK │ │ Uses tiered UI SDK │   │
+│  │ <treXis-brand-  │ │ Uses tiered UI SDK │ │ Uses tiered UI SDK │   │
 │  │  logo>          │ │ components      │ │ components +    │   │
 │  │ Theme-driven    │ │ CSS variables   │ │ pure composition│   │
 │  │ logo switching  │ │ only            │ │ + minimal CSS   │   │
@@ -31,14 +31,14 @@ This document explains the complete theming system, theme-driven UI SDK, and bra
 
 ## Core Architecture Components
 
-### 1. Complete Theme Packages (`@trexis/ui-theme-*`)
+### 1. Complete Theme Packages (`@treXis/ui-theme-*`)
 
 Brand-specific packages that define comprehensive theming configuration:
 
 ```typescript
-// libs/ui-theme-trexis/src/lib/theme.ts
+// libs/ui-theme-treXis/src/lib/theme.ts
 import { definePreset } from '@primeng/themes';
-import { BrandThemeConfig, BrandFontFace } from '@trexis/theme-system-config';
+import { BrandThemeConfig, BrandFontFace } from '@treXis/theme-system-config';
 
 // Theme-driven logo (data-URI SVG)
 const TREXIS_HEADER_SVG = `
@@ -51,7 +51,7 @@ function dataUrl(svg: string): string {
   return `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}")`;
 }
 
-export const trexisCssVars: Record<string, string> = {
+export const treXisCssVars: Record<string, string> = {
   // Brand identity
   '--ds-brand-500': '#0A2E3C',     // Primary brand color
   '--ds-accent-500': '#009FB7',    // Accent/highlight color
@@ -111,7 +111,7 @@ export const trexisCssVars: Record<string, string> = {
   '--ds-success-600': '#0A8A38',
 };
 
-export const trexisPreset = definePreset({ preset: 'lara' }, {
+export const treXisPreset = definePreset({ preset: 'lara' }, {
   semantic: {
     primary: {
       50:'var(--ds-brand-50)',100:'var(--ds-brand-100)',200:'var(--ds-brand-200)',
@@ -186,7 +186,7 @@ export const trexisPreset = definePreset({ preset: 'lara' }, {
   }
 });
 
-export const trexisFontFaces: BrandFontFace[] = [
+export const treXisFontFaces: BrandFontFace[] = [
   {
     family: 'Montserrat',
     weight: '100 900',
@@ -201,16 +201,16 @@ export const trexisFontFaces: BrandFontFace[] = [
     weight: '100 900',
     style: 'italic',
     display: 'swap',
-    src: [{ url: '/assets/trexis/fonts/Montserrat-Italic-VariableFont_wght.ttf', format: 'woff2-variations' }],
+    src: [{ url: '/assets/treXis/fonts/Montserrat-Italic-VariableFont_wght.ttf', format: 'woff2-variations' }],
     preload: false,
     crossOrigin: 'anonymous'
   }
 ];
 
-export const trexisTheme: BrandThemeConfig = {
-  preset: trexisPreset,
-  cssVars: trexisCssVars,
-  fontFaces: trexisFontFaces,
+export const treXisTheme: BrandThemeConfig = {
+  preset: treXisPreset,
+  cssVars: treXisCssVars,
+  fontFaces: treXisFontFaces,
   options: {
     darkModeSelector: '.app-dark',
     cssLayer: { name: 'primeng', order: 'tailwind-base, primeng, tailwind-utilities' }
@@ -220,7 +220,7 @@ export const trexisTheme: BrandThemeConfig = {
 };
 ```
 
-### 2. Enhanced Theme System Config (`@trexis/theme-system-config`)
+### 2. Enhanced Theme System Config (`@treXis/theme-system-config`)
 
 Central theming infrastructure with complete theme application:
 
@@ -313,14 +313,14 @@ export class ThemeService {
 }
 ```
 
-### 3. Complete UI SDK (`@trexis/ui-sdk`)
+### 3. Complete UI SDK (`@treXis/ui-sdk`)
 
 Tiered component library with global CSS foundation:
 
 ```typescript
 // libs/ui/ui-sdk/src/lib/styles-injector.component.ts
 @Component({
-  selector: 'trexis-ui-sdk-styles',
+  selector: 'treXis-ui-sdk-styles',
   standalone: true,
   template: '',
   encapsulation: ViewEncapsulation.None,
@@ -429,14 +429,14 @@ body {
 import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { appRoutes } from './app.routes';
-import { provideBrandTheme } from '@trexis/theme-system-config';
-import { trexisTheme } from '@trexis/ui-theme-trexis';
+import { provideBrandTheme } from '@treXis/theme-system-config';
+import { treXisTheme } from '@treXis/ui-theme-treXis';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(appRoutes),
-    ...provideBrandTheme(trexisTheme)  // Complete theme: CSS vars + fonts + PrimeNG + logos
+    ...provideBrandTheme(treXisTheme)  // Complete theme: CSS vars + fonts + PrimeNG + logos
   ],
 };
 ```
@@ -445,13 +445,13 @@ export const appConfig: ApplicationConfig = {
 // apps/small-business-banking/src/app/app.component.ts
 import { Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { UiSdkStylesComponent } from '@trexis/ui-sdk';
+import { UiSdkStylesComponent } from '@treXis/ui-sdk';
 
 @Component({
   imports: [RouterModule, UiSdkStylesComponent],
   selector: 'app-root',
   template: `
-    <trexis-ui-sdk-styles />  <!-- Injects global CSS + PrimeIcons -->
+    <treXis-ui-sdk-styles />  <!-- Injects global CSS + PrimeIcons -->
     <router-outlet />                <!-- MFE shell -->
   `,
   styleUrl: './app.component.scss',
@@ -467,10 +467,10 @@ export class AppComponent {
 
 ```
 1. Host App Bootstrap
-   ├── provideBrandTheme(trexisTheme) configured in app.config.ts
+   ├── provideBrandTheme(treXisTheme) configured in app.config.ts
    └── APP_INITIALIZER triggers ThemeService.apply()
 
-2. ThemeService.apply(trexisTheme)
+2. ThemeService.apply(treXisTheme)
    ├── Injects CSS Variables to :root
    │   ├── --ds-brand-500: #0A2E3C
    │   ├── --ds-accent-500: #009FB7  
@@ -507,7 +507,7 @@ Result: Complete themed application ready for user interaction
 **Header MFE with Theme-Driven Logo:**
 ```typescript
 // apps/ui-header/src/app/header.component.ts
-import { BrandLogoComponent } from '@trexis/ui-sdk';
+import { BrandLogoComponent } from '@treXis/ui-sdk';
 
 @Component({
   imports: [ToolbarModule, ButtonModule, BrandLogoComponent],
@@ -546,12 +546,12 @@ import { BrandLogoComponent } from '@trexis/ui-sdk';
 **Business Widget with Tiered DS Components:**
 ```typescript
 // libs/business/accounts-transactions-ui/src/lib/accounts-transactions-widget.component.ts
-import { DsIconButtonComponent } from '@trexis/ui-sdk/primitives/icon-button';
-import { DsCardComponent } from '@trexis/ui-sdk/components/card';
-import { DsPillGroupComponent } from '@trexis/ui-sdk/components/pill-group';
-import { DsCardListItemComponent } from '@trexis/ui-sdk/components/card-list-item';
-import { DsSectionHeaderComponent } from '@trexis/ui-sdk/patterns/section-header';
-import { DsCardListComponent } from '@trexis/ui-sdk/patterns/card-list';
+import { DsIconButtonComponent } from '@treXis/ui-sdk/primitives/icon-button';
+import { DsCardComponent } from '@treXis/ui-sdk/components/card';
+import { DsPillGroupComponent } from '@treXis/ui-sdk/components/pill-group';
+import { DsCardListItemComponent } from '@treXis/ui-sdk/components/card-list-item';
+import { DsSectionHeaderComponent } from '@treXis/ui-sdk/patterns/section-header';
+import { DsCardListComponent } from '@treXis/ui-sdk/patterns/card-list';
 
 @Component({
   imports: [
@@ -644,7 +644,7 @@ const ZIFI_HEADER_SVG = `<svg><!-- Zifi logo --></svg>`;
 
 ```typescript
 // Switch from treXis to Zifi theme
-import { zifiTheme } from '@trexis/ui-theme-zifi';
+import { zifiTheme } from '@treXis/ui-theme-zifi';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -683,21 +683,21 @@ export const appConfig: ApplicationConfig = {
 
 **Primitives (Atoms):**
 ```typescript
-import { DsIconButtonComponent } from '@trexis/ui-sdk/primitives/icon-button';
-import { DsPillComponent } from '@trexis/ui-sdk/primitives/pill';
+import { DsIconButtonComponent } from '@treXis/ui-sdk/primitives/icon-button';
+import { DsPillComponent } from '@treXis/ui-sdk/primitives/pill';
 ```
 
 **Components (Molecules):**
 ```typescript
-import { DsCardComponent } from '@trexis/ui-sdk/components/card';
-import { DsPillGroupComponent } from '@trexis/ui-sdk/components/pill-group';
-import { DsCardListItemComponent } from '@trexis/ui-sdk/components/card-list-item';
+import { DsCardComponent } from '@treXis/ui-sdk/components/card';
+import { DsPillGroupComponent } from '@treXis/ui-sdk/components/pill-group';
+import { DsCardListItemComponent } from '@treXis/ui-sdk/components/card-list-item';
 ```
 
 **Patterns (Organisms):**
 ```typescript
-import { DsSectionHeaderComponent } from '@trexis/ui-sdk/patterns/section-header';
-import { DsCardListComponent } from '@trexis/ui-sdk/patterns/card-list';
+import { DsSectionHeaderComponent } from '@treXis/ui-sdk/patterns/section-header';
+import { DsCardListComponent } from '@treXis/ui-sdk/patterns/card-list';
 ```
 
 ### Component Styling Philosophy
@@ -736,7 +736,7 @@ import { DsCardListComponent } from '@trexis/ui-sdk/patterns/card-list';
 **DO:**
 - Use tiered UI SDK component imports for tree-shaking
 - Reference CSS variables: `var(--ds-brand-500)`
-- Import utilities from root: `@trexis/ui-sdk`
+- Import utilities from root: `@treXis/ui-sdk`
 - Use minimal, layout-only CSS in widgets
 - Leverage PrimeNG components for automatic theming
 
@@ -797,7 +797,7 @@ nx serve small-business-banking  # treXis theme
 nx serve employee-banking        # Alternative theme (if configured)
 
 # Check individual library builds
-nx build ui-theme-trexis
+nx build ui-theme-treXis
 nx build ui-theme-zifi
 nx build theme-system-config
 nx build ui-sdk
@@ -811,7 +811,7 @@ console.log(getComputedStyle(document.documentElement).getPropertyValue('--ds-br
 ### Key Files & Their Responsibilities
 
 ```
-libs/ui-theme-trexis/src/lib/theme.ts          # Complete treXis theme config
+libs/ui-theme-treXis/src/lib/theme.ts          # Complete treXis theme config
 libs/ui-theme-zifi/src/lib/theme.ts            # Complete Zifi theme config
 libs/ui/theme-system-config/src/lib/
   ├── provide-brand-theme.ts                   # Theme provider function

@@ -1,0 +1,10 @@
+mutation createTenantUser ($workspaceID: ID!, $user: CreateUserRequest, $tenantId: String) {
+  createTenantUser(workspaceID: $workspaceID, tenantId: $tenantId, user: $user) {
+    username
+    externalId
+    firstName
+    lastName
+    userType
+    idpStatus
+  }
+}

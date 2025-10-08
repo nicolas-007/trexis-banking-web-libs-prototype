@@ -11,8 +11,8 @@ The **TXB Design System** uses a comprehensive **CSS Custom Properties** (CSS Va
 All UI SDK classes and components use the **`txb-`** prefix:
 
 #### **What is TXB?**
-- **`txb-`** = **Trexis Design System prefix**
-- **Purpose**: Namespace for all Trexis Design System components and utilities
+- **`txb-`** = **treXis Design System prefix**
+- **Purpose**: Namespace for all treXis Design System components and utilities
 - **Prevents conflicts**: Avoids collisions with host application styles and other design systems
 
 #### **Where TXB is Used:**
@@ -452,7 +452,7 @@ requiredTokens.forEach(token => {
 
 See the theme files for complete token definitions:
 
-- **[Trexis Theme](../../../ui-theme-trexis/src/lib/theme.ts)** - Trexis brand tokens
+- **[treXis Theme](../../../ui-theme-treXis/src/lib/theme.ts)** - treXis brand tokens
 - **[Zifi Theme](../../../ui-theme-zifi/src/lib/theme.ts)** - Zifi brand tokens
 - **[Base Tokens](../styles/txb-globals.css)** - Fallback token values
 

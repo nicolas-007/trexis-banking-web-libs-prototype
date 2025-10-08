@@ -1,0 +1,3 @@
+mutation updateTenantUserMessage ($messageId: ID!, $message: MessageInput!){
+  updateTenantUserMessage (messageId: $messageId, message: $message)
+}

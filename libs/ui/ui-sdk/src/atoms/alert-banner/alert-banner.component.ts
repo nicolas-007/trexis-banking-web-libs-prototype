@@ -2,12 +2,6 @@ import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, Output, ViewEncapsulation } from '@angular/core';
 import { MessageModule } from 'primeng/message';
 
-/**
- * UI Alert Banner built on PrimeNG <p-message> (closable).
- * - No .txb-* classes.
- * - Colors read from DS tokens (works for Trexis / ZiFi).
- * - Optional custom icon URL to match the Anima screenshot.
- */
 @Component({
   selector: 'ui-alert-banner',
   standalone: true,

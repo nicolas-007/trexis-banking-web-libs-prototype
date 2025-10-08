@@ -1,0 +1,31 @@
+query getTenantEmployeeUnassignedMessages ($cursor: String) {
+  getTenantEmployeeUnassignedMessages (cursor: $cursor){
+    totalItems
+    nextCursor
+    threads {
+        id
+        status
+        topic
+        updatedAt
+        userExternalId
+        userFirstName
+        userLastName
+        assignedToExternalUserId
+        assignedToFirstName
+        assignedToLastName
+        messages {
+            id
+            body
+            draft
+            read
+            sentAt
+            senderExternalUserId
+            receiverExternalUserId
+            senderFirstName
+            senderLastName
+            receiverFirstName
+            receiverLastName
+        }
+    }
+  }
+}

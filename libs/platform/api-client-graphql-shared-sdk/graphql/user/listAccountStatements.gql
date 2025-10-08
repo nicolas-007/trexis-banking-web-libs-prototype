@@ -1,0 +1,19 @@
+query listAccountStatements($cursor: String, $accountID: ID!, $startDate: String, $endDate:String) {
+  listAccountStatements(accountID: $accountID, cursor: $cursor, startDate: $startDate, endDate: $endDate) {
+      status
+      messages
+      totalItems
+      nextCursor
+      documents {
+        id
+        dateCreated
+        documentType
+        items {
+          binaries {
+              format
+              itemId
+          }
+        }
+      }
+  }
+}

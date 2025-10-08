@@ -1,0 +1,12 @@
+query getTenantEntityUsers($externalTenantId: String!, $externalEntityId: String!) {
+    getTenantEntityUsers(externalTenantId: $externalTenantId, externalEntityId: $externalEntityId) {
+        status
+        totalItems
+        users {
+            externalId
+            externalTenantId
+            externalIDPReference
+            userRole
+        }
+    }
+}

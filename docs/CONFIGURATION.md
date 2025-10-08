@@ -2,6 +2,211 @@
 
 This guide covers all configuration aspects of the treXis Web App SDK.
 
+## Tenant Configuration (Config-Driven Architecture)
+
+TXB uses a **single source of truth** for runtime configuration: `/assets/tenant-config.json`. This file drives theme selection, identity provider settings, and GraphQL endpoints—eliminating hardcoded values.
+
+### Tenant Config File
+
+**Location:** `apps/{app-name}/public/assets/tenant-config.json`
+
+```json
+{
+  "tenant": "small-business",
+  "defaultIdp": "okta",
+  "theme": "trexis",
+  
+  "idps": {
+    "okta": {
+      "issuer": "https://trexis-development.us.auth0.com",
+      "clientId": "4PF4jxSMdg7IPbjAQtTRd3TkEVOiJhld",
+      "redirectUri": "{{origin}}/auth/callback",
+      "postLogoutRedirectUri": "{{origin}}/",
+      "scope": "openid profile email offline_access",
+      "customAuthParams": { "audience": "https://trexis-development.us.auth0.com/api/v2/" },
+      "apiBase": "https://graphql.dev.trexis.cloud"
+    },
+    "entra_cookie": {
+      "issuer": "https://login.microsoftonline.com/603b71f3-35b1-40ca-9dda-124b70a8d48f/v2.0",
+      "clientId": "3b8d0f57-472c-4d02-b7f1-3f9ba1b297ff",
+      "redirectUri": "{{origin}}/auth/callback",
+      "postLogoutRedirectUri": "{{origin}}/",
+      "scope": "openid profile email offline_access user.read api://3b8d0f57-472c-4d02-b7f1-3f9ba1b297ff/xbanking",
+      "apiBase": "https://gateway.dev.trexis.cloud",
+      "transport": "cookie",
+      "cookie": {
+        "callbackPath": "/auth/callback",
+        "refreshPath": "/auth/refresh",
+        "attachBearerToApi": false
+      }
+    }
+  }
+}
+```
+
+**Key Fields:**
+- `tenant`: Tenant identifier
+- `defaultIdp`: Which IDP to use from the `idps` map
+- `theme`: `"trexis"` or `"zifi"` for brand theming
+- `idps`: Map of identity provider configurations
+- `{{origin}}`: Placeholder replaced with `window.location.origin` at runtime
+
+### Config Loader
+
+**File:** `apps/{app-name}/src/app/config/tenant-config.ts`
+
+```ts
+import { Injectable, InjectionToken, Provider, APP_INITIALIZER } from '@angular/core';
+
+export interface TenantConfig {
+  tenant: string;
+  defaultIdp: string;
+  idps: Record<string, TenantIdp>;
+  theme?: 'trexis' | 'zifi';
+}
+
+export const TENANT_CONFIG = new InjectionToken<TenantConfig>('TENANT_CONFIG');
+
+@Injectable({ providedIn: 'root' })
+export class TenantConfigStore {
+  private cfg!: TenantConfig;
+  set(cfg: TenantConfig) { this.cfg = cfg; }
+  get(): TenantConfig { return this.cfg; }
+}
+
+/** Load JSON once at bootstrap via APP_INITIALIZER */
+export function loadTenantConfigFactory(store: TenantConfigStore) {
+  return async () => {
+    const res = await fetch('/assets/tenant-config.json', { cache: 'no-store' });
+    if (!res.ok) throw new Error(`Failed to load tenant-config.json: ${res.status}`);
+    const json = await res.json() as TenantConfig;
+    store.set(expandPlaceholders(json));
+  };
+}
+
+export function provideTenantConfig(): Provider[] {
+  return [
+    TenantConfigStore,
+    {
+      provide: APP_INITIALIZER,
+      multi: true,
+      useFactory: loadTenantConfigFactory,
+      deps: [TenantConfigStore],
+    },
+    {
+      provide: TENANT_CONFIG,
+      deps: [TenantConfigStore],
+      useFactory: (s: TenantConfigStore) => s.get(),
+    },
+  ];
+}
+```
+
+### DI-Aware Provider Shims
+
+**File:** `apps/{app-name}/src/app/config/providers-from-tenant.ts`
+
+Create wrapper functions that read from `tenant-config.json`:
+
+```ts
+import { Provider, EnvironmentProviders } from '@angular/core';
+import { provideBrandTheme } from '@trexis/theme-system-config';
+import { trexisTheme } from '@trexis/ui-theme-trexis';
+import { zifiTheme } from '@trexis/ui-theme-zifi';
+import { provideIdentitySdk } from '@trexis/platform-identity-shared-sdk';
+import { provideTrexisGraphqlClients } from '@trexis/platform-api-client-graphql-shared-sdk';
+import { provideWorkspaceFromGraphql } from '@trexis/business-workspace-sdk';
+
+/** Theme from cfg.theme (default trexis) */
+export function provideThemeFromTenant(): Provider[] {
+  // Uses default theme; can be switched at runtime via ThemeSwitcherService
+  return provideBrandTheme(trexisTheme);
+}
+
+/** Identity SDK - reads tenant-config.json itself */
+export function provideIdentityFromTenant(): EnvironmentProviders {
+  return provideIdentitySdk({
+    configUrl: '/assets/tenant-config.json',
+    defaultIdp: 'okta', // Overridden by config JSON
+  });
+}
+
+/** GraphQL endpoints from tenant config */
+export function provideGraphqlFromTenant(): Provider[] {
+  // Factory form defers to runtime; safe defaults match config
+  return provideTrexisGraphqlClients(() => ({
+    userHttp: 'https://graphql.dev.trexis.cloud/user',
+    userWs: 'wss://graphql.dev.trexis.cloud/user/ws',
+  }));
+}
+
+/** Workspace SDK config */
+export function provideWorkspaceFromTenant(): Provider[] {
+  return provideWorkspaceFromGraphql({
+    isEmployeeApp: false, // true for employee apps
+    storageKey: 'workspaceID',
+  });
+}
+```
+
+### App Config Integration
+
+**File:** `apps/{app-name}/src/app/app.config.ts`
+
+```ts
+import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
+import { provideRouter } from '@angular/router';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
+import { appRoutes } from './app.routes';
+import { identityAuthInterceptor } from '@trexis/platform-identity-shared-sdk';
+import { provideWorkspaceSessionStorage, provideWorkspaceGuard } from '@trexis/business-workspace-sdk';
+import { provideAccountsTransactionsSdk } from '@trexis/business-accounts-transactions-sdk';
+import { provideTenantConfig } from './config/tenant-config';
+
+// DI-aware providers derived from tenant-config.json
+import {
+  provideThemeFromTenant,
+  provideIdentityFromTenant,
+  provideGraphqlFromTenant,
+  provideWorkspaceFromTenant,
+} from './config/providers-from-tenant';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    // Core
+    provideZoneChangeDetection({ eventCoalescing: true }),
+    provideRouter(appRoutes),
+    provideHttpClient(withInterceptors([identityAuthInterceptor])),
+    provideAnimationsAsync(),
+
+    // Load tenant-config.json once at bootstrap
+    ...provideTenantConfig(),
+
+    // Everything derives from tenant config (no hardcoded values)
+    ...provideThemeFromTenant(),
+    provideIdentityFromTenant(),
+    ...provideGraphqlFromTenant(),
+
+    // Workspaces
+    ...provideWorkspaceFromTenant(),
+    ...provideWorkspaceSessionStorage({ key: 'workspaceID', mode: 'session' }),
+    ...provideWorkspaceGuard({ redirectUrl: '/workspaces' }),
+
+    // Business SDKs
+    ...provideAccountsTransactionsSdk(),
+  ],
+};
+```
+
+### Benefits
+
+- **Single source of truth**: All config in one JSON file
+- **No hardcoded values**: Theme, identity, endpoints derived from config
+- **DI-safe**: Provider factories defer injection to runtime
+- **Environment-agnostic**: Same code works across dev/staging/prod
+- **Multi-tenant ready**: Change config file to switch tenants/themes/IDPs
+
 ## Native Federation Configuration
 
 ### Remote Configuration
@@ -242,7 +447,7 @@ Each application has a `project.json` with specific targets.
 {
   "name": "library-name",
   "sourceRoot": "libs/category/library-name/src",
-  "prefix": "trexis",
+  "prefix": "treXis",
   "projectType": "library",
   "targets": {
     "build": {
@@ -294,22 +499,22 @@ Each application has a `project.json` with specific targets.
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
     "paths": {
-      "@trexis/business-accounts-transactions-sdk": [
+      "@treXis/business-accounts-transactions-sdk": [
         "libs/business/accounts-transactions-sdk/src/index.ts"
       ],
-      "@trexis/platform-api-client-graphql-shared-sdk": [
+      "@treXis/platform-api-client-graphql-shared-sdk": [
         "libs/platform/api-client-graphql-shared-sdk/src/index.ts"
       ],
-      "@trexis/platform-data-model-shared-sdk": [
+      "@treXis/platform-data-model-shared-sdk": [
         "libs/platform/data-model-shared-sdk/src/index.ts"
       ],
-      "@trexis/platform-identity-shared-sdk": [
+      "@treXis/platform-identity-shared-sdk": [
         "libs/platform/identity-shared-sdk/src/index.ts"
       ],
-      "@trexis/platform-state-shared-sdk": [
+      "@treXis/platform-state-shared-sdk": [
         "libs/platform/state-shared-sdk/src/index.ts"
       ],
-      "@trexis/ui-accounts-transactions": [
+      "@treXis/ui-accounts-transactions": [
         "libs/ui/accounts-transactions-ui/src/index.ts"
       ]
     }

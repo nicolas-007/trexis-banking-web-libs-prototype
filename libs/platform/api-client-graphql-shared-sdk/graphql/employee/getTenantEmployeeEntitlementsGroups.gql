@@ -1,0 +1,31 @@
+query getTenantEmployeeEntitlementsGroups ($externalTenantId: String) {
+  getTenantEmployeeEntitlementsGroups (externalTenantId: $externalTenantId) {
+    totalItems
+    status
+    entitlementsGroups {
+        id
+        enabled
+        segments
+        externalParentId
+        localized
+        inherited
+        externalId
+        externalTenantId
+        name
+        itemTypes
+        userTypes
+        entitlements {
+            externalId
+            permissions
+            functionDefinition {
+                externalId
+                externalTenantId
+                group
+                value
+                category
+                types
+            }
+        }
+    }
+  }
+}

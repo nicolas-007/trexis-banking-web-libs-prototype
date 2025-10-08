@@ -1,0 +1,45 @@
+mutation enrollPrimaryUser($externalTenantId: String!, $enrollPrimaryUserRequest: EnrollPrimaryUserRequest) {
+    enrollPrimaryUser(externalTenantId: $externalTenantId, enrollPrimaryUserRequest: $enrollPrimaryUserRequest) {
+        entitlementsUser {
+            externalId
+            externalTenantId
+            externalWorkflowId
+            userRole
+        }
+        idpUser {
+            externalId
+            username
+            email
+            firstName
+            lastName
+        }
+        permissionProfileDetails {
+            externalId
+            externalUserId
+            defaultWorkspaceExternalId
+            isMaster
+            type
+            entitledAccounts {
+                externalId
+                entitlementsGroups {
+                    name
+                    externalId
+                    itemTypes
+                }
+            }
+            entitledEntities {
+                externalId
+                entitlementsGroups {
+                    name
+                    externalId
+                    itemTypes
+                }
+            }
+            userEntitlementsGroups {
+                name
+                externalId
+                itemTypes
+            }
+        }
+    }
+}

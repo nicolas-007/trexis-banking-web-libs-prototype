@@ -1,0 +1,3 @@
+query deleteTenantUserAccount($accountId: ID!) {
+  deleteTenantUserAccount(accountId: $accountId) 
+}

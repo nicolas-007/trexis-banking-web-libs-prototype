@@ -1,0 +1,30 @@
+query getTenantRuleSets($externalTenantId: String!, $limit: Int, $cursor: String){
+  getTenantRuleSets(externalTenantId: $externalTenantId, limit: $limit, cursor: $cursor) {
+    status
+    totalItems
+    nextCursor
+    ruleSets{
+        id
+        externalId
+        externalParentId
+        externalTenantId
+        name
+        inherited
+        localized
+        segment
+        type
+        functionDefinition {
+            externalId
+            group
+            value
+            category
+        }
+        limits{
+            frequency
+            debitAmount
+            creditAmount
+            count
+        }
+    }
+  }
+}

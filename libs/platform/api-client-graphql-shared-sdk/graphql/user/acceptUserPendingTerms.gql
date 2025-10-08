@@ -1,0 +1,3 @@
+mutation acceptUserPendingTerms ($termIds: [String!]!) {
+  acceptMyTerms(termIds: $termIds)
+}

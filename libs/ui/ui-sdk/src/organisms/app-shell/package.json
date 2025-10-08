@@ -1,4 +1,0 @@
-{
-  "name": "@trexis/ui-sdk/organisms/app-shell",
-  "ngPackage": { "lib": { "entryFile": "public-api.ts" } }
-}

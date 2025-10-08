@@ -44,14 +44,12 @@ function pathFromSegments(segments: UrlSegment[]): string {
 async function decideAndMaybeLogin(destUrl: string): Promise<boolean> {
   const id = inject(IdentityFacade);
 
-  console.log('[auth.guard] decideAndMaybeLogin for:', destUrl);
 
   // Ensure the identity layer has finished bootstrapping
   await id.initDone;
 
   // Allow the callback route to pass freely (shouldn't be guarded, but safe)
   if (destUrl.startsWith('/auth/callback')) {
-    console.log('[auth.guard] Auth callback route - allowing');
     return true;
   }
 
@@ -60,7 +58,6 @@ async function decideAndMaybeLogin(destUrl: string): Promise<boolean> {
   // 1) Check if we already have a Bearer session (Okta/Keycloak/etc.)
   const bearerValid = await id.isAuthenticated();
   if (bearerValid) {
-    console.log('[auth.guard] Bearer session valid - allowing access');
     return true;
   }
 
@@ -69,20 +66,16 @@ async function decideAndMaybeLogin(destUrl: string): Promise<boolean> {
   if (transport === 'cookie' && id.cookieSessionValid) {
     const cookieValid = await id.cookieSessionValid();
     if (cookieValid) {
-      console.log('[auth.guard] Cookie session valid - allowing access');
       return true;
     }
   }
 
   // 3) Neither Bearer nor Cookie session is valid - trigger login
-  console.log('[auth.guard] No valid session found (Bearer:', bearerValid, 'Cookie transport:', transport === 'cookie', ')');
   
   if (!lockActive()) {
-    console.log('[auth.guard] Triggering login (setting lock)');
     setLock();
     await id.login({ redirectPath: destUrl });
   } else {
-    console.log('[auth.guard] Login already in progress; skipping');
   }
   return false;
 }

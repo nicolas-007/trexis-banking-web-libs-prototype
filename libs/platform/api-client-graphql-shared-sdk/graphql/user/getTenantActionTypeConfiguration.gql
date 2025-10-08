@@ -1,0 +1,11 @@
+query getTenantActionTypeConfiguration {
+  getTenantActionTypeConfiguration {
+    actionTypes {
+        id
+        name
+        actionType
+        actionCategory
+        supportedNotifications
+    }
+  }
+}

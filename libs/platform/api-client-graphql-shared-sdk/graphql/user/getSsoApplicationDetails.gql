@@ -1,0 +1,7 @@
+query getSsoApplicationDetails($workspaceID: ID!){
+  getSsoApplicationDetails(workspaceID: $workspaceID, externalApplicationId: "FINICITY", ) {
+        name,
+        ssourl,
+        token
+  }
+}

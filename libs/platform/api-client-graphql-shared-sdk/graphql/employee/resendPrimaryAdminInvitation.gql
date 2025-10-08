@@ -1,0 +1,3 @@
+mutation resendPrimaryAdminInvitation($externalUserId: String!) {
+    resendPrimaryAdminInvitation(externalUserId: $externalUserId)
+}

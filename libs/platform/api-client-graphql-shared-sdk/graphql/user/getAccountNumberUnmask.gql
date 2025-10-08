@@ -1,0 +1,6 @@
+query getAccountNumberUnmask($workspaceID: ID!, $accountID: ID!,$masked: Boolean) {
+  getAccountDetails(workspaceID: $workspaceID, accountID: $accountID,masked:$masked) {
+    id
+    number
+  }
+}

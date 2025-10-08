@@ -1,5 +1,6 @@
 import { definePreset } from '@primeng/themes';
 import { BrandThemeConfig, BrandFontFace } from '@trexis/theme-system-config';
+import Lara from '@primeng/themes/lara';
 
 // Trexis logo SVG (based on the provided design)
 const TREXIS_HEADER_SVG = `
@@ -14,6 +15,21 @@ const TREXIS_HEADER_SVG = `
 function dataUrl(svg: string): string {
   return `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}")`;
 }
+
+// Trexis greeting chart SVG
+const TREXIS_GREETING_CHART_SVG = `
+<svg width="131" height="44" viewBox="0 0 131 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M76.689 43.5308H77.4632V0.000816345H76.689V43.5308Z" fill="white"/>
+<path d="M0 21.3804H130.216V20.6062H0V21.3804Z" fill="white"/>
+<path d="M16.3803 28.8591C15.8478 29.0958 15.1969 29.3325 14.4277 29.5692C13.6585 29.8059 12.8494 29.9241 12.0017 29.9241C11.4493 29.9241 10.9316 29.8549 10.4485 29.717C9.96493 29.5794 9.54101 29.3575 9.17631 29.0514C8.81109 28.7459 8.52034 28.3516 8.30355 27.868C8.08635 27.3849 7.97811 26.7983 7.97811 26.1077V21.3795H5.93677V18.3323H7.97811V14.1553H11.9426V18.3323H15.1969V21.3795H11.9426V24.7763C11.9426 25.3287 12.0854 25.7186 12.3715 25.945C12.6572 26.172 13.0076 26.2852 13.4219 26.2852C13.836 26.2852 14.24 26.2163 14.6348 26.0781C15.0291 25.9403 15.3448 25.822 15.5815 25.7231L16.3803 28.8591Z" fill="white"/>
+<path d="M36.6604 17.6667C36.6604 17.6667 32.6968 17.6321 31.3942 21.3807V29.658H27.4299V14.1554H31.0689V17.6619C33.4236 13.701 36.6604 14.1554 36.6604 14.1554V17.6667Z" fill="white"/>
+<path d="M55.6308 20.6062C55.5318 19.4643 55.1029 18.6905 54.3438 18.0032C53.5844 17.3162 52.6621 16.9722 51.5776 16.9722C51.0452 16.9722 50.5468 17.0644 50.0836 17.2481C49.62 17.4322 49.2108 17.6887 48.8558 18.0177C48.5008 18.3471 48.2095 18.7436 47.983 19.2082C47.7561 19.6728 47.6229 20.0451 47.5837 20.6062H55.6308ZM51.6072 29.9241C50.3646 29.9241 49.2404 29.7159 48.2345 29.2997C47.2286 28.8836 46.3706 28.3174 45.6606 27.6009C44.9505 26.8848 44.4032 26.0522 44.0187 25.1035C43.634 24.155 43.4417 23.1578 43.4417 22.1123C43.4417 21.0283 43.6289 20.0069 44.0038 19.0486C44.3783 18.0903 44.9209 17.2481 45.631 16.5221C46.3411 15.7961 47.2037 15.2204 48.2198 14.7942C49.2353 14.3686 50.3744 14.1553 51.6368 14.1553C52.8988 14.1553 54.0281 14.3686 55.0243 14.7942C56.02 15.2204 56.8683 15.7915 57.5687 16.5076C58.2685 17.2241 58.8011 18.0566 59.1663 19.005C59.531 19.9538 59.7136 20.8 59.7136 21.826C59.7136 22.0779 59.7085 22.3197 59.6988 22.552C59.6886 22.7843 59.6642 22.978 59.6248 23.1327H47.6428C47.702 23.7332 47.8499 24.2654 48.0866 24.73C48.3233 25.1946 48.6288 25.5917 49.0037 25.9207C49.3782 26.25 49.8025 26.5015 50.2759 26.6756C50.7493 26.8499 51.242 26.937 51.7552 26.937C52.5438 26.937 53.2884 26.7483 53.9889 26.3708C54.6887 25.9932 55.1672 25.495 55.4237 24.8753L58.826 25.9456C58.2537 27.1072 57.3417 28.061 56.0894 28.8061C54.8366 29.5515 53.3427 29.9241 51.6072 29.9241Z" fill="white"/>
+<path d="M96.4751 14.155H100.439V18.0897H96.4751V14.155Z" fill="white"/>
+<path d="M96.4751 20.606H100.439V29.6576H96.4751V20.606Z" fill="white"/>
+<path d="M118.008 29.9241C116.706 29.9241 115.434 29.7212 114.191 29.3154C112.949 28.9096 111.884 28.3298 110.996 27.5762L112.475 25.1412C113.422 25.7985 114.344 26.2962 115.242 26.6341C116.139 26.9725 117.032 27.1415 117.919 27.1415C118.708 27.1415 119.329 26.9964 119.783 26.7066C120.237 26.4167 120.464 26.0014 120.464 25.4602C120.464 24.9193 120.197 24.523 119.665 24.2716C119.132 24.0209 118.264 23.7309 117.061 23.402C116.055 23.1316 115.197 22.8708 114.487 22.6194C113.777 22.3685 113.205 22.0832 112.771 21.7643C112.337 21.4454 112.021 21.0786 111.825 20.6628C111.627 20.2474 111.529 19.7498 111.529 19.17C111.529 18.3973 111.681 17.7016 111.987 17.0829C112.293 16.4646 112.722 15.938 113.274 15.5032C113.826 15.0684 114.472 14.7351 115.212 14.5032C115.952 14.2712 116.755 14.1553 117.623 14.1553C118.787 14.1553 119.876 14.3196 120.892 14.648C121.908 14.9768 122.84 15.5082 123.688 16.2424L122.091 18.5903C121.302 18.0106 120.537 17.5856 119.798 17.3148C119.058 17.0444 118.323 16.909 117.594 16.909C116.923 16.909 116.361 17.0444 115.907 17.3148C115.453 17.5856 115.227 18.0205 115.227 18.6193C115.227 18.8901 115.281 19.112 115.39 19.286C115.498 19.4599 115.671 19.6148 115.907 19.7498C116.144 19.8852 116.455 20.0157 116.839 20.1411C117.224 20.267 117.702 20.3974 118.274 20.5324C119.339 20.8033 120.251 21.0737 121.011 21.344C121.77 21.6149 122.391 21.9237 122.875 22.2716C123.358 22.6194 123.713 23.0207 123.94 23.4747C124.166 23.9288 124.28 24.4746 124.28 25.1123C124.28 26.6006 123.718 27.7745 122.594 28.6342C121.469 29.4943 119.941 29.9241 118.008 29.9241Z" fill="white"/>
+<path d="M89.908 5.68028H83.4777L77.0763 16.2597L70.5472 5.68028H64.2656L73.9036 20.9935L64.2656 36.3068H70.5472L77.0763 25.7273L83.4777 36.3068H89.908L80.2815 20.9935L89.908 5.68028Z" fill="#009FB7"/>
+</svg>
+`.trim();
 
 // Trexis card visual SVG
 const TREXIS_CARD_VISUAL_SVG = `
@@ -126,12 +142,57 @@ export const trexisCssVars: Record<string, string> = {
 
   // Account card assets
   '--ds-card-visual-url': dataUrl(TREXIS_CARD_VISUAL_SVG),
-  '--ds-signal-icon-url': '/assets/trexis/icons/trexis_small.png',
+  '--ds-signal-icon-url': '/assets/trexis/icons/blue-x-icon.svg',
   '--ds-info-icon-url': '/assets/trexis/icons/info-icon.svg',
+  // Transaction merchant icon (generic fallback)
+  '--ds-merchant-icon-url': '/assets/trexis/icons/merchant-generic.png',
+  // Transaction check/on-hold icon
+  '--ds-transaction-check-icon-url': '/assets/trexis/icons/transaction-check.svg',
+  // Mobile deposits layered icons
+  '--ds-mobile-deposits-subtract-url': '/assets/trexis/icons/mobile-deposits-subtract.svg',
+  '--ds-mobile-deposits-vector-url': '/assets/trexis/icons/mobile-deposits-vector.svg',
+  // UI-SDK search/filter row icons
+  '--ds-ui-filter-icon-url': '/assets/trexis/icons/ui-filter.svg',
+  '--ds-ui-export-icon-url': '/assets/trexis/icons/ui-export.svg',
+  '--ds-ui-verified-icon-url': '/assets/trexis/icons/ui-security-verified-1.svg',
+  '--ds-ui-shield-icon-url': '/assets/trexis/icons/ui-shield.svg',
+  '--ds-ui-edit-pencil-url': '/assets/trexis/icons/ui-edit-pencil.svg',
+  '--ds-ui-visibility-url': '/assets/trexis/icons/ui-visibility.svg',
+  '--ds-ui-copy-url': '/assets/trexis/icons/ui-copy.svg',
+
+  // Tabbar theming (Trexis)
+  '--ds-tab-active-underline': '#2AABBD',
+  '--ds-tab-active-bg': 'var(--ds-neutral-2, var(--ds-brand-50))',
+
+  // PrimeNG Tabs token mapping (theme-wide)
+  '--p-tabs-active-bar-background': 'var(--ds-tab-active-underline)',
+  '--p-tabs-tab-active-background': 'var(--ds-tab-active-bg)',
+  '--p-tabs-tablist-border-color': 'var(--ds-gray-200)',
+  '--p-tabs-tab-color': 'var(--ds-text-primary)',
+  '--p-tabs-tab-active-color': 'var(--ds-text-primary)',
+  '--p-tabs-active-bar-height': '4px',
+  // Optional extras for tighter control
+  '--p-tabs-tablist-background': 'transparent',
+  '--p-tabs-tab-background': 'transparent',
+  '--p-tabs-tab-hover-background': 'var(--ds-gray-50)',
+  '--p-tabs-tab-padding': '.875rem 1rem',
+  '--p-tabs-tab-border-radius': '0',
+
+
+
+  // Greeting component assets
+  '--ds-greeting-chart-url': dataUrl(TREXIS_GREETING_CHART_SVG),
+
+  // Card rail color
+  '--ds-card-rail-color': '#082733',
+  
+  // PrimeNG ToggleSwitch tokens
+  '--p-toggleswitch-checked-background': 'var(--ds-tab-active-underline)',
+  '--p-toggleswitch-background': 'var(--ds-gray-300)'
 };
 
 // Use the base preset by name so no '@primeng/themes/lara/*' sub-imports are emitted
-export const trexisPreset = definePreset({ preset: 'lara' }, {
+export const trexisPreset = definePreset(Lara, {
   semantic: {
     primary: {
       50:'var(--ds-brand-50)',100:'var(--ds-brand-100)',200:'var(--ds-brand-200)',
@@ -167,11 +228,17 @@ export const trexisPreset = definePreset({ preset: 'lara' }, {
       root: { borderRadius:'{border.radius.xl}', fontFamily:'var(--ds-font-family)', fontSize:'0.875rem', fontWeight:'500', letterSpacing:'-0.01em', paddingX:'1.5rem', paddingY:'0.75rem', gap:'0.5rem' },
       background:'var(--ds-cta-bg)', hoverBackground:'var(--ds-cta-bg-hover)', activeBackground:'var(--ds-cta-bg-hover)',
       color:'var(--ds-cta-text)', borderColor:'var(--ds-cta-border)', hoverBorderColor:'var(--ds-cta-bg-hover)',
-      outlined:{ borderColor:'var(--ds-gray-200)' }
+      outlined:{ borderColor:'var(--ds-gray-500)' }
     },
     inputtext: {
-      root:{ background:'var(--ds-gray-50)', borderColor:'var(--ds-gray-200)', borderRadius:'{border.radius.lg}', color:'var(--ds-text-primary)', fontFamily:'var(--ds-font-family)', fontSize:'0.875rem', paddingX:'0.75rem', paddingY:'0.875rem' },
+      root:{ background:'var(--ds-bg-secondary)', borderColor:'var(--ds-gray-200)', borderRadius:'{border.radius.lg}', color:'var(--ds-text-primary)', fontFamily:'var(--ds-font-family)', fontSize:'0.875rem', paddingX:'0.75rem', paddingY:'0.875rem' },
       hover:{ borderColor:'var(--ds-gray-300)' },
+      focus:{ borderColor:'{primary.color}', boxShadow:'var(--ds-focus-ring-shadow)' },
+      invalid:{ borderColor:'var(--ds-error-600)' }
+    },
+    select: {
+      root:{ background:'var(--ds-bg-secondary)', borderColor:'var(--ds-gray-200)', borderRadius:'{border.radius.lg}', color:'var(--ds-text-primary)', fontFamily:'var(--ds-font-family)', fontSize:'0.875rem', paddingX:'0.75rem', paddingY:'0.625rem', borderWidth: '1px' },
+      hover:{ borderColor:'#7C7C7C', borderWidth: '2px' },
       focus:{ borderColor:'{primary.color}', boxShadow:'var(--ds-focus-ring-shadow)' },
       invalid:{ borderColor:'var(--ds-error-600)' }
     },
@@ -236,6 +303,36 @@ export const trexisPreset = definePreset({ preset: 'lara' }, {
           opacity: '1'
         }
       }
+    },
+    tabs: {
+      tablist: {
+        borderColor: 'var(--ds-gray-200)',
+        background: 'transparent',
+        display: 'flex',
+        width: '100%'
+      },
+      tab: {
+        background: 'transparent',
+        hover: { background: 'var(--ds-gray-50)' },
+        padding: '.875rem 1rem',
+        borderRadius: '0',
+        color: 'var(--ds-text-primary)',
+        active: {
+          background: 'var(--ds-tab-active-bg)',
+          color: 'var(--ds-text-primary)'
+        },
+        flex: '1 1 0',
+        width: '100%',
+        display: 'flex',
+      },
+      activeBar: {
+        height: '4px',
+        background: 'var(--ds-tab-active-underline)'
+      }
+    },
+    toggleswitch: {
+      background: 'var(--ds-gray-300)',
+      checked: { background: 'var(--ds-tab-active-underline)' }
     }
   }
 });

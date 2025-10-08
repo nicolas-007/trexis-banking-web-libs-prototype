@@ -77,7 +77,7 @@ export interface TxbNavItem {
   encapsulation: ViewEncapsulation.None,
   imports: [CommonModule, BrandLogoComponent],
   template: `
-    <div class="h-14 px-4 lg:px-6 bg-brand-600 text-text-inverse border-b border-gray-200
+    <div class="h-[44px] px-4 lg:px-6 bg-brand-600 text-text-inverse border-b border-gray-200
                 flex items-center justify-between w-full">
       <!-- Left / brand -->
       <div class="flex items-center gap-2">

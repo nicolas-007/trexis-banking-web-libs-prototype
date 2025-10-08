@@ -1,0 +1,12 @@
+query listUserEntitlements {
+    listUserEntitlements {
+     
+        functionDefinition {
+            types
+            value
+            category
+        }
+        permissions
+        
+    }
+}

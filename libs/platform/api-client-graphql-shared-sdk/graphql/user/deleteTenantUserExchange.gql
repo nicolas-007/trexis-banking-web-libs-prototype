@@ -1,0 +1,5 @@
+mutation deleteTenantUserExchange($externalExchangeId: ID!) {
+  deleteTenantUserExchange(externalExchangeId: $externalExchangeId) {
+    exchangeTransactionId
+  }
+}

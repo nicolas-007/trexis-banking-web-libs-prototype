@@ -1,0 +1,28 @@
+query getTenantUserExchanges($workspaceID: ID!, $limit: Int, $cursor: String) {
+  getTenantUserExchanges(workspaceID: $workspaceID, limit: $limit, cursor: $cursor) {
+      nextCursor
+      totalItems
+      exchanges {
+        id
+        type
+        amount
+        executionDate
+        debtor {
+            id
+            name
+            number
+        }
+        creditor {
+            id
+            name
+            number
+        }
+    }
+  }
+}
+
+query getTenantUserExchangesTotal($workspaceID: ID!, $limit: Int, $cursor: String) {
+  getTenantUserExchanges(workspaceID: $workspaceID, limit: $limit, cursor: $cursor) {
+    totalItems
+  }
+}

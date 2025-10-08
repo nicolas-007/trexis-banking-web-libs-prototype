@@ -1,0 +1,25 @@
+query listAccountTransactionsSearch($cursor: String, $accountID: ID!, $searchFilters: [searchFilter!]!) {
+  listAccountTransactionsSearch(accountID: $accountID, cursor: $cursor, searchFilters: $searchFilters) {
+      totalItems
+      nextCursor
+      transactions {
+            id
+            accountId
+            status
+            description
+            executedAmount
+            runningBalance
+            executedCurrencyCode
+            direction
+            createdDate
+            postedDate
+            executedDate
+            memo
+            type
+            iconReference
+            mainCategory
+            latitude
+            longitude
+      }
+  }
+}

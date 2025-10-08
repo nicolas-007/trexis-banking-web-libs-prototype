@@ -1,0 +1,9 @@
+query listAccountTimeseries ($accountID: ID!, $numberOfDays: Int) {
+  listAccountTimeseries(accountID: $accountID,numberOfDays: $numberOfDays) {
+      totalItems
+      timeseries {
+          seriesDateTime
+          runningBalance
+      }
+  }
+}  

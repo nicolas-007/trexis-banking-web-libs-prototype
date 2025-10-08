@@ -1,0 +1,17 @@
+mutation postTenantEntity($externalTenantId: String!, $createEntityDetails: CreateEntityDetails) {
+    postTenantEntity(externalTenantId: $externalTenantId, createEntityDetails: $createEntityDetails) {
+        type
+        subtype
+        externalId
+        externalTenantId
+        accounts {
+            id
+        }
+        users {
+            externalId
+            externalTenantId
+            externalIDPReference
+            userRole
+        }
+    }
+}

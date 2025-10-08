@@ -1,0 +1,15 @@
+query listAccountsEmployee($externalTenantId: String!, $externalUserId: String!, $masked: Boolean!) {
+    listAccountsEmployee(externalTenantId: $externalTenantId, externalUserId: $externalUserId, masked: $masked) {
+        id
+        name
+        type
+        number
+        status
+        dateOpened
+        userType
+        balances {
+            availableBalance
+            currentBalance
+        }
+    }
+}

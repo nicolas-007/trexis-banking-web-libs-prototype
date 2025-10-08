@@ -1,0 +1,13 @@
+query getPaymentFunctionDefinitionsByTenantRuleSets($externalTenantId: String!, $cursor: String){
+    getPaymentFunctionDefinitionsByTenantRuleSets(externalTenantId: $externalTenantId, cursor: $cursor) {
+        status
+        totalItems
+        nextCursor
+        functionDefinitions {
+            externalId
+            externalTenantId
+            group
+            value
+        }
+    }
+}

@@ -1,0 +1,7 @@
+  mutation updateTenantUserActionConfiguration ($actionTypeId:ID!, $amount:String, $notifications:[String]){
+  updateTenantUserActionConfiguration(actionId:$actionTypeId, userActionRequest: {  
+      input: $amount, 
+      notifications: $notifications
+  }
+  )
+}
