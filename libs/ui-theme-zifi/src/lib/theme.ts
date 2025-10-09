@@ -237,6 +237,9 @@ export const zifiCssVars: Record<string, string> = {
   '--ds-ui-visibility-url': '/assets/zifi/icons/ui-visibility.svg',
   '--ds-ui-copy-url': '/assets/zifi/icons/ui-copy.svg',
 
+  // Header profile avatar (theme-specific)
+  '--ds-profile-avatar-url': '/assets/zifi/icons/profile-avatar.svg',
+
   // Tabbar theming (Zifi)
   '--ds-tab-active-underline': '#6345DE',
   '--ds-tab-active-bg': '#6345DE1A',

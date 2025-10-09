@@ -160,6 +160,9 @@ export const trexisCssVars: Record<string, string> = {
   '--ds-ui-visibility-url': '/assets/trexis/icons/ui-visibility.svg',
   '--ds-ui-copy-url': '/assets/trexis/icons/ui-copy.svg',
 
+  // Header profile avatar (theme-specific)
+  '--ds-profile-avatar-url': '/assets/trexis/icons/profile-avatar.svg',
+
   // Tabbar theming (Trexis)
   '--ds-tab-active-underline': '#2AABBD',
   '--ds-tab-active-bg': 'var(--ds-neutral-2, var(--ds-brand-50))',

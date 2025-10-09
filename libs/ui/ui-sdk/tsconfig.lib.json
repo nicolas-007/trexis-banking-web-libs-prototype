@@ -5,8 +5,12 @@
     "outDir": "../../dist/out-tsc/libs/ui-sdk",
     "declaration": true,
     "declarationMap": true,
-    "inlineSources": true
+    "inlineSources": true,
+    "target": "ES2022",
+    "module": "ESNext",
+    "useDefineForClassFields": false
   },
+  "angularCompilerOptions": { "compilationMode": "partial" },
   "exclude": [
     "**/*.spec.ts",
     "**/*.test.ts",

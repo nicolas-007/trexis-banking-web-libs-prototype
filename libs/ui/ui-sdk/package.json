@@ -1,14 +1,24 @@
 {
   "name": "@trexis/ui-sdk",
-  "version": "0.0.2-alpha.2",
+  "version": "0.0.2-alpha.0",
+  "type": "module",
   "scripts": {
     "build:css": "tailwindcss -c tailwind.config.ts -i ./src/styles.css -o ./src/styles.generated.css --minify",
     "tw:build": "tailwindcss -c tailwind.config.ts -i ./src/styles.css -o ./src/styles.generated.css --minify",
     "tw:watch": "tailwindcss -c tailwind.config.ts -i ./src/styles.css -o ./src/styles.generated.css --watch --verbose"
   },
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./fesm2022/ui-sdk.mjs"
+    }
+  },
   "peerDependencies": {
     "@angular/common": "^19.2.0",
     "@angular/core": "^19.2.0"
+  },
+  "dependencies": {
+    "tslib": "^2.5.0"
   },
   "sideEffects": false
 }

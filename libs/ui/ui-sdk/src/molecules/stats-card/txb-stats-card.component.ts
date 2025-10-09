@@ -32,6 +32,7 @@ export interface TxbStatItem {
         <h2 class="text-sm text-text-primary font-medium">{{ title }}</h2>
       </header>
 
+      <!-- React-like container: flex column, padding, subtle shadow, rounded -->
       <article
         class="flex flex-col items-start gap-2.5 px-4 py-3.5 bg-surface-0 rounded shadow-[0px_2px_9px_0px_rgba(0,0,0,0.15)]"
         role="region"

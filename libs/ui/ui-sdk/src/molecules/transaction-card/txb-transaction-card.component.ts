@@ -14,7 +14,7 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <article
-      class="flex items-center gap-3.5 px-3.5 py-3 bg-surface-0 rounded shadow-[0px_2px_9px_0px_rgba(0,0,0,0.15)] w-[360px] sm:w-full"
+      class="flex items-center gap-3.5 px-3.5 py-3 bg-surface-0 rounded shadow-[0px_2px_9px_0px_rgba(0,0,0,0.15)] w-full sm:w-full"
       [attr.aria-label]="'Transaction at ' + merchantName + ' for ' + amount"
     >
       <!-- Merchant icon -->

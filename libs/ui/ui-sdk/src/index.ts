@@ -36,6 +36,7 @@ export * from './molecules/schedule-date-picker/public-api';
 export * from './molecules/lists/txb-keyvalue-list.component';
 export * from './molecules/lists/txb-menu-list.component';
 export * from './molecules/stats-card/txb-stats-card.component';
+export * from './molecules/header/txb-header-profile.component';
 
 
 // Organisms
